@@ -1,6 +1,6 @@
 # Publicar el sitio — pasos exactos
 
-**Estado: publicado en `https://aponym.cl` el 05-11-2026.** El sitio es estático y no
+**Estado: publicado en `https://aponym.cl` el 05-11-2026; actualizado el 06-12-2026 con el copy de cumplimiento 21.719 (commit `e09cf5a`).** El sitio es estático y no
 necesita build. Lo que sigue queda como registro de cómo se armó y cómo se mantiene.
 
 ## 0. Datos

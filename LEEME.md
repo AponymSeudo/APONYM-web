@@ -50,10 +50,10 @@ python herramientas\eula_html.py
   se borra del `index.html` en un minuto.
 - **`noindex` + `robots.txt`**: el sitio no se indexa hasta que lo autorices.
 
-## Pendiente antes de publicar
+## Pendientes de la primera versión
 
 1. **Dominio**: publicado en `https://aponym.cl` con HTTPS y `www` redirigiendo (05-11).
-2. **Revisión tuya** de los textos (es lo que va a leer un abogado).
+2. **Revisión de los textos**: hecha el 06-12-2026; el copy de cumplimiento quedó publicado.
 3. **Correo**: hoy el contacto es el Gmail personal; cambiar a `contacto@aponym.cl` cuando
    exista el buzón.
 4. **Deuda menor de marca**: la carpeta de mapas sigue en %LOCALAPPDATA%\\Anonimizador;
