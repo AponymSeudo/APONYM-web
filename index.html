@@ -3,21 +3,21 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>APONYM — el nombre no viaja</title>
-  <meta name="description" content="APONYM seudonimiza documentos jurídicos antes de pasarlos por una IA. Reemplaza nombres, RUT, domicilios y causas por marcadores y deja la llave en tu computador.">
+  <title>APONYM - el nombre no viaja</title>
+  <meta name="description" content="APONYM seudonimiza documentos con datos personales antes de pasarlos por una IA o compartirlos con terceros. Deja una copia en DOCX, una llave y un manifiesto; la llave se guarda en tu equipo y no se envía a servidores.">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="APONYM">
   <meta property="og:locale" content="es_CL">
-  <meta property="og:title" content="APONYM — el nombre no viaja">
-  <meta property="og:description" content="Seudonimización local para documentos jurídicos. La llave para volver a los datos originales queda en tu computador.">
+  <meta property="og:title" content="APONYM - el nombre no viaja">
+  <meta property="og:description" content="Seudonimización local para documentos con datos personales. Copia fiel, llave y manifiesto para tu control de cumplimiento.">
   <meta property="og:url" content="https://aponym.cl/">
   <meta property="og:image" content="https://aponym.cl/assets/og.png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta property="og:image:alt" content="APONYM: el nombre no viaja">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="APONYM — el nombre no viaja">
-  <meta name="twitter:description" content="Seudonimización local para documentos jurídicos. La llave queda en tu computador.">
+  <meta name="twitter:title" content="APONYM - el nombre no viaja">
+  <meta name="twitter:description" content="Seudonimización local para documentos con datos personales. La llave queda en tu equipo.">
   <meta name="twitter:image" content="https://aponym.cl/assets/og.png">
   <link rel="icon" href="assets/icono.png" sizes="256x256">
   <link rel="stylesheet" href="estilos.css">
@@ -30,8 +30,9 @@
         <img src="assets/logo-header.png" alt="APONYM" width="170" height="47">
       </a>
       <nav class="nav" aria-label="Secciones">
+        <a href="#cumplimiento">Cumplimiento</a>
         <a href="#como-funciona">Cómo funciona</a>
-        <a href="#reemplaza">Qué reemplaza</a>
+        <a href="#reemplaza">Qué hace</a>
         <a href="#local">Local por diseño</a>
         <a class="nav__cta" href="#contacto">Pedir una demo</a>
       </nav>
@@ -42,12 +43,12 @@
 
     <!-- 1. Hero -->
     <section class="hero contenedor">
-      <p class="eyebrow"><span class="eyebrow__linea" aria-hidden="true"></span> Seudonimización local para documentos jurídicos</p>
+      <p class="eyebrow"><span class="eyebrow__linea" aria-hidden="true"></span> Seudonimización local para documentos con datos personales</p>
       <h1 class="hero__titulo">El nombre<br>no viaja.</h1>
       <p class="hero__bajada">
-        APONYM reemplaza nombres, RUT, domicilios y causas por marcadores antes de que
-        el documento llegue a una IA. La llave para volver a los datos originales
-        queda en tu computador.
+        APONYM reemplaza nombres, RUT, domicilios y datos identificatorios antes de que
+        el documento llegue a una IA, a un proveedor o a una auditoría. La llave para
+        volver a los originales queda en tu computador.
       </p>
       <div class="hero__acciones">
         <a class="boton" href="#contacto">Pedir una demo</a>
@@ -117,13 +118,50 @@
     <section class="problema contenedor">
       <p class="problema__texto">
         Consultar un caso real con una IA es cómodo. El problema es todo lo que viaja
-        con el documento: la persona, su RUT, su casa, el tribunal donde litiga.
+        con el documento: la persona, su RUT, su casa, el tribunal donde litiga. Y cuando
+        el documento sale del despacho, ya no alcanza con decir que se cuidó: hay que poder
+        mostrar qué se hizo.
       </p>
       <p class="problema__nota">
         La Ley 21.719 entra en vigencia el 15 de octubre de 2027. La Ley 21.855, publicada
         en el Diario Oficial el 23 de noviembre de 2026, prorrogó la fecha original del
         1 de diciembre de 2026. La prórroga no posterga el deber de cuidado: una capa previa
-        de seudonimización reduce la exposición de los datos sensibles del caso.
+        de seudonimización reduce la exposición y deja constancia de la medida aplicada.
+      </p>
+    </section>
+
+    <!-- 2b. Cumplimiento -->
+    <section id="cumplimiento" class="seccion contenedor franja franja--fria" aria-labelledby="cumplimiento-titulo">
+      <h2 id="cumplimiento-titulo" class="seccion__titulo">Cumplimiento que se puede mostrar</h2>
+      <p class="seccion__bajada">
+        APONYM no vende una certificación. Deja una medida técnica y una constancia de lo
+        aplicado para que tu organización pueda demostrar cómo trató los datos antes de
+        compartirlos.
+      </p>
+
+      <div class="cumplimiento">
+        <div class="cumplimiento__item vidrio">
+          <h3>Medida técnica</h3>
+          <p>Seudonimiza antes de que el documento salga del equipo. Nombres, RUT,
+          domicilios, contactos y datos identificatorios se reemplazan por marcadores.</p>
+        </div>
+        <div class="cumplimiento__item vidrio">
+          <h3>Constancia</h3>
+          <p>Cada documento deja un manifiesto con hash, conteos y avisos, más una llave
+          PDF con la tabla marcador → dato. El manifiesto no contiene datos personales.</p>
+        </div>
+        <div class="cumplimiento__item vidrio">
+          <h3>Límite explícito</h3>
+          <p>No certifica cumplimiento ni reemplaza el modelo de prevención, la evaluación
+          de impacto o la revisión humana. Es una pieza técnica dentro de tu sistema de
+          cumplimiento.</p>
+        </div>
+      </div>
+
+      <p class="seccion__alerta">
+        La ley no se cumple con una herramienta. Se cumple con un sistema: políticas,
+        roles, registro de actividades, evaluación de riesgo y medidas técnicas. APONYM
+        cubre una de esas medidas y deja evidencia de que se aplicó.
       </p>
     </section>
 
@@ -143,16 +181,17 @@
         <li class="paso vidrio">
           <span class="paso__numero" aria-hidden="true">2</span>
           <h3 class="paso__titulo">APONYM seudonimiza</h3>
-          <p>El documento queda en <code class="chip">2-SEUDONIMIZADO</code> como copia limpia
-          (sin autor, historial ni comentarios) y en <code>llaves/</code> aparece
-          <code>LLAVE-&lt;CÓDIGO&gt;.pdf</code> con la tabla marcador → dato original.</p>
+          <p>El documento queda en <code class="chip">2-SEUDONIMIZADO</code> como copia en DOCX
+          (y versión MD), sin autor, historial ni comentarios. En <code>llaves/</code> aparece
+          <code>LLAVE-&lt;CÓDIGO&gt;.pdf</code> con la tabla marcador → dato original, y un
+          manifiesto JSON con hashes, conteos y avisos.</p>
         </li>
         <li class="paso vidrio">
           <span class="paso__numero" aria-hidden="true">3</span>
           <h3 class="paso__titulo">Trabaja con la IA y restaura a mano</h3>
           <p>Envía solo la copia seudonimizada. Con la respuesta en tu editor, reemplaza cada
           marcador usando la llave y <kbd>Ctrl</kbd> + <kbd>H</kbd>. Esa restauración ocurre
-          fuera del programa y bajo tu revisión.</p>
+          fuera del programa y bajo tu revisión. APONYM no restaura automáticamente.</p>
         </li>
       </ol>
 
@@ -180,38 +219,46 @@
       <p class="seccion__alerta">
         Lo que el motor no reconoce se declara en la lista del caso: nombres poco frecuentes,
         alias, empresas y frases que deban conservarse. La revisión final siempre es humana.
-        Y hay algo que ningún motor de texto puede hacer: las imágenes no se seudonimizan.
-        Si el documento trae mapas, fotos o gráficos, APONYM los copia, te dice cuántos son y en
-        qué página del original están, y marca la entrega como parcial. Tapar un rostro o un
-        nombre impreso en un plano es trabajo tuyo, antes de enviarlo.
+        Hay algo que ningún motor de texto puede hacer: las imágenes no se seudonimizan.
+        Si el documento trae imágenes, fotos o gráficos, APONYM los copia, te dice cuántos son
+        y en qué página del original están, y marca la entrega como parcial. Tapar un rostro o
+        un nombre impreso en un plano es trabajo tuyo, antes de enviarlo. Un PDF escaneado,
+        sin capa de texto, no se procesa.
       </p>
     </section>
 
-    <!-- 4. Qué reemplaza / qué conserva -->
+    <!-- 4. Qué hace y qué no hace -->
     <section id="reemplaza" class="seccion seccion--tarjetas contenedor">
-      <h2 class="seccion__titulo">Qué reemplaza y qué conserva</h2>
-      <p class="seccion__bajada">La decisión de qué ocultar no es estética: define si el documento sigue
-        sirviendo para litigar.</p>
+      <h2 class="seccion__titulo">Qué hace y qué no hace</h2>
+      <p class="seccion__bajada">La decisión de qué ocultar no es estética: define si el documento
+        sigue sirviendo para litigar y qué puede afirmar tu organización después.</p>
 
       <div class="dos-columnas">
         <div class="columna">
-          <h3 class="columna__titulo">Reemplaza por marcadores</h3>
-          <ul class="lista lista--tacha">
-            <li>Nombres y apellidos frecuentes</li>
-            <li>RUT, incluidas sociedades</li>
-            <li>Correos y teléfonos</li>
-            <li>Domicilios</li>
-            <li>Oficios e instituciones</li>
-            <li>RIT, RUC y Rol de la causa</li>
+          <h3 class="columna__titulo">Hace</h3>
+          <ul class="lista lista--check">
+            <li>Reemplaza nombres, RUT (incluidas sociedades), correos, teléfonos, domicilios,
+              oficios, instituciones y RIT/RUC/Rol.</li>
+            <li>Conserva comunas y regiones, citas jurisprudenciales y las frases que declares
+              con <code>preservar:</code>.</li>
+            <li>Mantiene la estructura y el tipo de cada marcador, y entrega una copia en DOCX
+              (y versión MD) más un manifiesto y una llave PDF.</li>
+            <li>Aplica perfiles General, Judicial y SEA beta, y procesa lotes sin red y sin
+              cuentas.</li>
           </ul>
         </div>
         <div class="columna">
-          <h3 class="columna__titulo">Conserva</h3>
-          <ul class="lista lista--check">
-            <li>Comunas y regiones, porque definen competencia</li>
-            <li>Citas jurisprudenciales completas</li>
-            <li>Las frases que declares con <code>preservar:</code></li>
-            <li>La estructura del documento y el tipo de cada marcador: <code>[INST-HOSPITAL-1-A7F3]</code></li>
+          <h3 class="columna__titulo">No hace</h3>
+          <ul class="lista lista--no">
+            <li>No anonimiza de forma irreversible: seudonimiza y deja el vínculo en la llave.</li>
+            <li>No restaura automáticamente: la restauración es manual, con la llave.</li>
+            <li>No procesa PDF escaneado sin capa de texto.</li>
+            <li>No devuelve un PDF equivalente: la salida es DOCX y MD.</li>
+            <li>No seudonimiza imágenes, fotos o gráficos: los copia y los marca como pendientes.</li>
+            <li>No tapa rostros, sellos o nombres impresos en una imagen.</li>
+            <li>No certifica cumplimiento ni sustituye la revisión humana o la evaluación de
+              impacto.</li>
+            <li>No es multiusuario, API o servidor: es un programa de escritorio para Windows.</li>
           </ul>
         </div>
       </div>
@@ -223,11 +270,11 @@
       <p class="seccion__bajada">La diferencia no es la IA. Es dónde queda el vínculo.</p>
 
       <table class="tabla">
-        <caption class="visualmente-oculto">Comparación de tres formas de usar IA con documentos jurídicos</caption>
+        <caption class="visualmente-oculto">Comparación de tres formas de usar IA con documentos con datos personales</caption>
         <thead>
           <tr>
             <th scope="col" class="t-criterio">Criterio</th>
-            <th scope="col" class="t-riesgo">Subir el caso a la IA</th>
+            <th scope="col" class="t-riesgo">Subir el documento a la IA</th>
             <th scope="col" class="t-manual">Anonimizar a mano</th>
             <th scope="col" class="t-aponym">APONYM</th>
           </tr>
@@ -237,7 +284,7 @@
               <th scope="row">Riesgo de exponer datos</th>
               <td data-criterio="Riesgo de exponer datos">Alto</td>
               <td data-criterio="Riesgo de exponer datos">Medio</td>
-              <td data-criterio="Riesgo de exponer datos" class="col-ap">Bajo</td>
+              <td data-criterio="Riesgo de exponer datos" class="col-ap">Menor</td>
             </tr>
             <tr>
               <th scope="row">Tiempo por documento</th>
@@ -257,15 +304,23 @@
               <td data-criterio="Dónde quedan los datos">En tu equipo</td>
               <td data-criterio="Dónde quedan los datos" class="col-ap">En tu equipo</td>
             </tr>
-            <tr class="fila-fin">
+            <tr>
               <th scope="row">Consistencia entre documentos</th>
               <td data-criterio="Consistencia entre documentos">No aplica</td>
               <td data-criterio="Consistencia entre documentos">Baja</td>
-              <td data-criterio="Consistencia entre documentos" class="col-ap">Alta</td>
+              <td data-criterio="Consistencia entre documentos" class="col-ap">Por documento</td>
+            </tr>
+            <tr class="fila-fin">
+              <th scope="row">Constancia de lo aplicado</th>
+              <td data-criterio="Constancia de lo aplicado">No</td>
+              <td data-criterio="Constancia de lo aplicado">No</td>
+              <td data-criterio="Constancia de lo aplicado" class="col-ap">Manifiesto + llave</td>
             </tr>
         </tbody>
       </table>
-      <p class="tabla__nota">Comparación referencial. El riesgo final depende de cómo se use cada método.</p>
+      <p class="tabla__nota">Comparación referencial. El riesgo final depende de cómo se use cada
+        método. APONYM aplica el mismo criterio a todos los documentos; cada documento recibe un
+        código propio para que la llave no se cruce.</p>
     </section>
 
     <!-- 5. Local por diseño -->
@@ -282,15 +337,17 @@
             <p>Se activa con un código en el equipo. No hay registro, ni login, ni panel en la nube.</p>
           </div>
           <div class="vidrio--oscuro">
-            <h3>La llave no sale</h3>
-            <p>El mapa y la llave quedan en tu computador, fuera de OneDrive y de cualquier carpeta
-              sincronizada.</p>
+            <h3>La llave se queda</h3>
+            <p>El mapa queda en una carpeta local fuera de OneDrive. La llave PDF se guarda en
+              tu equipo y APONYM no la envía a servidores. Revisa que la carpeta de llaves no
+              esté sincronizada con OneDrive.</p>
           </div>
         </div>
         <p class="banda__nota">
           APONYM aplica seudonimización en el sentido del artículo 2 letra l) de la Ley 21.719:
           los datos se reemplazan y el vínculo queda en un mapa separado, en poder de quien usa el
-          programa. No es anonimización irreversible y no reemplaza el criterio del abogado.
+          programa. No es anonimización irreversible y no reemplaza el criterio legal ni las
+          obligaciones de la organización.
         </p>
       </div>
     </section>
@@ -300,18 +357,22 @@
       <h2 id="publico-titulo" class="seccion__titulo">Para quién es</h2>
       <div class="publico">
         <div class="publico__tarjeta publico__tarjeta--ocre">
-          <h3>Abogado independiente</h3>
-          <p>Consultas puntuales, sin montar un sistema de privacidad.</p>
+          <h3>Despachos jurídicos</h3>
+          <p>Litigios, due diligence y consultas con IA sin sacar el caso del equipo.</p>
         </div>
         <div class="publico__tarjeta publico__tarjeta--verde">
-          <h3>Estudio pequeño</h3>
-          <p>Varios casos por semana y un solo criterio para todo el equipo.</p>
+          <h3>Empresas con datos de clientes</h3>
+          <p>RRHH, salud, educación o cobranza: seudonimiza antes de compartir con proveedores
+            o modelos.</p>
         </div>
         <div class="publico__tarjeta publico__tarjeta--teal">
-          <h3>Docencia y clínica jurídica</h3>
-          <p>Casos reales con IA, bajo la revisión del profesor.</p>
+          <h3>Instituciones y consultoras</h3>
+          <p>Auditorías, transparencia y procesos con datos sensibles, con una constancia
+            técnica de lo aplicado.</p>
         </div>
       </div>
+      <p class="tabla__nota">También se usa en docencia y clínicas jurídicas, con revisión del
+        profesor.</p>
     </section>
 
     <!-- 6. Equipo -->
@@ -344,8 +405,10 @@
     <section id="contacto" class="contacto contenedor vidrio">
       <h2 class="contacto__titulo">¿Lo vemos con un caso tuyo?</h2>
       <p class="contacto__texto">
-        Una demo de veinte minutos: se toma un documento real, se seudonimiza y se muestra la
-        llave. Si el flujo no te sirve, lo sabrás en esa media hora.
+        Una demo de veinte minutos: se toma un documento de ejemplo con la estructura de tus
+        casos, se seudonimiza y se muestran la llave y el manifiesto. También revisamos el
+        encaje técnico con tu política de privacidad. Si el flujo no te sirve, lo sabrás en
+        esa media hora.
       </p>
       <div class="contacto__acciones">
         <a class="boton" href="mailto:dpintovillaseca@gmail.com?subject=Demo%20APONYM">Escribir un correo</a>

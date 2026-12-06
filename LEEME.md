@@ -10,15 +10,25 @@ Doble clic en `index.html`. Se abre en el navegador; no necesita servidor.
 Publicado con GitHub Pages desde `AponymSeudo/APONYM-web` (rama `main`, raíz).
 Preview: `https://aponymseudo.github.io/APONYM-web/`.
 
+## Verificar
+
+```
+python herramientas\verificar_sitio.py
+```
+
+Comprueba que no haya scripts, recursos externos, enlaces locales rotos ni
+caracteres tipográficos prohibidos en la landing.
+
 ## Archivos
 
 | Archivo | Qué es |
 |---|---|
-| `index.html` | La landing completa (7 bloques). |
+| `index.html` | La landing completa, con la sección de cumplimiento 21.719. |
 | `estilos.css` | Toda la hoja de estilos, con la paleta del programa. |
 | `privacidad.html` | Política mínima: sin cookies, sin analítica, sin formularios. |
 | `eula.html` | Condiciones de uso. **Generado**: no editar a mano. |
 | `herramientas/eula_html.py` | Regenera `eula.html` desde `../ANONIMIZADOR/docs/EULA.md`. |
+| `herramientas/verificar_sitio.py` | Gate de enlaces, recursos externos, scripts y tipografía. |
 | `assets/` | Wordmark claro y oscuro, isotipo, icono y captura real del panel. |
 | `robots.txt` | `Disallow: /` hasta que se autorice publicar. |
 
