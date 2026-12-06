@@ -15,7 +15,7 @@ from pathlib import Path
 RAIZ = Path(__file__).resolve().parent.parent
 HTMLS = ["index.html", "privacidad.html", "eula.html", "404.html"]
 PROHIBIDOS = "\u2013\u2014\u201c\u201d\u2018\u2019\u2026\u00ab\u00bb"
-HTMLS_TIPOGRAFIA = ["index.html", "privacidad.html", "404.html"]
+HTMLS_TIPOGRAFIA = ["index.html", "privacidad.html", "eula.html", "404.html"]
 EXTERNOS_PERMITIDOS = ("https://aponym.cl", "https://wa.me", "mailto:", "tel:")
 
 
@@ -103,8 +103,6 @@ def main():
         revisar_html(nombre, errores)
     revisar_css(errores)
 
-    print("[AVISO] eula.html: generado desde el EULA del producto; tipografia no verificada.")
-
     if errores:
         for error in errores:
             print(f"[FALLO] {error}")
@@ -112,7 +110,7 @@ def main():
         return 1
 
     print("[OK] Sitio verificado: sin scripts, sin recursos externos, enlaces y anclas validos.")
-    print("[OK] Tipografia revisada en index, privacidad y 404.")
+    print("[OK] Tipografia revisada en los cuatro HTML.")
     return 0
 
 

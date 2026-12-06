@@ -6,20 +6,34 @@ Uso:  python herramientas\\eula_html.py
 No editar eula.html a mano: se regenera.
 """
 import html
+import os
 import re
 import sys
 from pathlib import Path
 
 RAIZ_SITIO = Path(__file__).resolve().parent.parent
-EULA_MD = RAIZ_SITIO.parent / "ANONIMIZADOR" / "docs" / "EULA.md"
 SALIDA = RAIZ_SITIO / "eula.html"
+
+PROHIBIDOS = "\u2013\u2014\u201c\u201d\u2018\u2019\u2026\u00ab\u00bb\u00a0"
+REEMPLAZOS = str.maketrans({
+    "\u2013": "-",
+    "\u2014": "-",
+    "\u201c": '"',
+    "\u201d": '"',
+    "\u2018": "'",
+    "\u2019": "'",
+    "\u2026": "...",
+    "\u00ab": '"',
+    "\u00bb": '"',
+    "\u00a0": " ",
+})
 
 PLANTILLA = """<!DOCTYPE html>
 <html lang="es-CL">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Condiciones de uso — APONYM</title>
+  <title>Condiciones de uso - APONYM</title>
   <meta name="description" content="Condiciones de uso de APONYM.">
   <link rel="icon" href="assets/icono.png" sizes="256x256">
   <link rel="stylesheet" href="estilos.css">
@@ -63,7 +77,28 @@ PLANTILLA = """<!DOCTYPE html>
 def _limpia(texto: str) -> str:
     texto = html.escape(texto.strip(), quote=False)
     texto = re.sub(r"\*\*(.+?)\*\*", r"<strong>\1</strong>", texto)
+    texto = re.sub(r"(?<!\*)\*([^*]+)\*(?!\*)", r"<em>\1</em>", texto)
     return texto
+
+
+def sanear_tipografia(texto: str) -> str:
+    """Reemplaza la tipografia que el sitio no admite por equivalentes rectos."""
+    return texto.translate(REEMPLAZOS)
+
+
+def _buscar_eula() -> Path | None:
+    """Busca EULA.md en la ubicacion actual del producto o en la anterior."""
+    candidatos = []
+    if os.environ.get("APONYM_EULA_MD"):
+        candidatos.append(Path(os.environ["APONYM_EULA_MD"]))
+    candidatos.extend([
+        RAIZ_SITIO.parent / "ANONIMIZADOR" / "docs" / "EULA.md",
+        RAIZ_SITIO.parent.parent / "ANONIMIZADOR" / "docs" / "EULA.md",
+    ])
+    for candidato in candidatos:
+        if candidato.is_file():
+            return candidato
+    return None
 
 
 def convertir(md: str) -> str:
@@ -107,12 +142,19 @@ def convertir(md: str) -> str:
 
 
 def main() -> int:
-    if not EULA_MD.is_file():
-        print(f"[ERROR] No encuentro {EULA_MD}")
+    eula_md = _buscar_eula()
+    if eula_md is None:
+        print("[ERROR] No encuentro EULA.md. Define APONYM_EULA_MD o revisa la ruta del producto.")
         return 1
-    contenido = convertir(EULA_MD.read_text(encoding="utf-8"))
-    SALIDA.write_text(PLANTILLA.format(contenido=contenido), encoding="utf-8", newline="\n")
+    contenido = convertir(eula_md.read_text(encoding="utf-8"))
+    salida = sanear_tipografia(PLANTILLA.format(contenido=contenido))
+    restantes = [c for c in PROHIBIDOS if c in salida]
+    if restantes:
+        print("[ERROR] Quedaron caracteres prohibidos: " + " ".join(f"U+{ord(c):04X}" for c in restantes))
+        return 1
+    SALIDA.write_text(salida, encoding="utf-8", newline="\n")
     print(f"[OK] {SALIDA}")
+    print(f"[OK] EULA: {eula_md}")
     return 0
 
 
