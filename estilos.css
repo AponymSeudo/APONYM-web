@@ -90,6 +90,10 @@ body {
   .vidrio {
     background: rgba(255, 255, 255, .92);
   }
+
+  .limite {
+    background: rgba(255, 255, 255, .92);
+  }
 }
 
 img { max-width: 100%; height: auto; display: block; }
@@ -422,13 +426,108 @@ kbd { border: 1px solid var(--borde); background: var(--papel); }
   color: var(--muted);
 }
 
-.seccion__alerta {
-  margin: 42px 0 0;
-  padding: 18px 20px;
-  border-left: 2px solid var(--azul);
-  background: rgba(255, 255, 255, 0.6);
+/* ---------- límites y notas ---------- */
+
+.limite {
+  margin: 44px 0 0;
+  max-width: 840px;
+  padding: 28px 32px 30px;
+  border: 1px solid var(--vidrio-borde);
+  border-radius: 16px;
+  background: var(--vidrio);
+  box-shadow: var(--sombra-panel);
+  -webkit-backdrop-filter: blur(var(--blur)) saturate(120%);
+  backdrop-filter: blur(var(--blur)) saturate(120%);
+}
+
+.limite__etiqueta {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 0;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--azul);
+}
+
+.limite__etiqueta::before {
+  content: "";
+  width: 24px;
+  height: 1px;
+  background: var(--azul);
+}
+
+.limite__titulo {
+  font-family: var(--serif);
+  font-weight: 400;
+  font-size: clamp(23px, 2.2vw, 28px);
+  line-height: 1.18;
+  letter-spacing: -0.01em;
+  margin: 10px 0 0;
+  text-wrap: balance;
+}
+
+.limite__entrada {
+  margin: 8px 0 0;
   font-size: 15px;
-  max-width: 760px;
+  color: var(--muted);
+}
+
+.limite__lista {
+  list-style: none;
+  counter-reset: limite;
+  margin: 20px 0 0;
+  padding: 0;
+  border-top: 1px solid var(--vidrio-borde);
+}
+
+.limite__lista li {
+  counter-increment: limite;
+  position: relative;
+  padding: 15px 0 15px 44px;
+  border-bottom: 1px solid var(--vidrio-borde);
+  font-size: 15px;
+  line-height: 1.55;
+  color: var(--tinta-suave);
+}
+
+.limite__lista li:last-child {
+  padding-bottom: 0;
+  border-bottom: 0;
+}
+
+.limite__lista li::before {
+  content: counter(limite, decimal-leading-zero);
+  position: absolute;
+  left: 0;
+  top: 19px;
+  font-family: var(--mono);
+  font-size: 12px;
+  letter-spacing: 0.06em;
+  color: var(--azul);
+}
+
+.limite__lista strong {
+  display: block;
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--tinta);
+}
+
+.limite--frase .limite__frase {
+  margin: 12px 0 0;
+  max-width: 720px;
+  font-family: var(--serif);
+  font-size: clamp(19px, 1.8vw, 23px);
+  line-height: 1.42;
+  color: var(--tinta-suave);
+}
+
+.limite--frase .limite__frase strong {
+  font-weight: 600;
+  color: var(--tinta);
 }
 
 /* ---------- pasos ---------- */
@@ -977,6 +1076,10 @@ kbd { border: 1px solid var(--borde); background: var(--papel); }
   body { font-size: 16px; }
 
   .hero__bajada { font-size: 18px; }
+
+  .limite { padding: 22px 20px 24px; }
+
+  .limite__lista li { padding-left: 38px; }
 
   .comparativa__lado { padding: 20px 20px 22px; }
 

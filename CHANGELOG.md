@@ -1,5 +1,9 @@
 # Changelog
 
+## 2026-12-07
+
+- Avisos de la landing: el parrafo de alcance y la nota de limites pasan a tarjeta editorial con etiqueta, titulo serif y lista numerada; el texto se divide en tres comprobaciones sin perder ninguna advertencia. Se retira `.seccion__alerta`.
+
 ## 2026-12-06
 
 - EULA: regenerado desde `docs/EULA.md`; tipografia saneada (comillas rectas, guion `-`, cursivas) y el gate ahora revisa `eula.html`.
