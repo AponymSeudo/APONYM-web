@@ -24,9 +24,11 @@
 </head>
 <body>
 
+  <a class="saltar" href="#portada">Saltar al contenido</a>
+
   <header class="cabecera">
     <div class="contenedor cabecera__fila">
-      <a class="marca" href="#inicio" aria-label="APONYM, ir al inicio">
+      <a class="marca" href="#portada" aria-label="APONYM, ir al inicio">
         <img src="assets/logo-header.png" alt="APONYM" width="170" height="47">
       </a>
       <nav class="nav" aria-label="Secciones">
@@ -39,387 +41,517 @@
     </div>
   </header>
 
-  <main id="inicio">
+  <main id="inicio" class="carril" tabindex="0" aria-label="Secciones de APONYM">
 
-    <!-- 1. Hero -->
-    <section class="hero contenedor">
-      <p class="eyebrow"><span class="eyebrow__linea" aria-hidden="true"></span> Seudonimización local para documentos con datos personales</p>
-      <h1 class="hero__titulo">El nombre<br>no viaja.</h1>
-      <p class="hero__bajada">
-        APONYM reemplaza nombres, RUT, domicilios y datos identificatorios antes de que
-        el documento llegue a una IA, a un proveedor o a una auditoría. La llave para
-        volver a los originales queda en tu computador.
-      </p>
-      <div class="hero__acciones">
-        <a class="boton" href="#contacto">Pedir una demo</a>
-        <a class="boton boton--fantasma vidrio" href="#como-funciona">Ver cómo funciona</a>
-      </div>
-      <p class="hero__sello">
-        <img src="assets/isotipo.png" alt="" width="20" height="20" aria-hidden="true">
-        <span>Sello APY · programa de escritorio para Windows · sin conexión</span>
-      </p>
-    </section>
+    <!-- 1. Portada: hero, antes / despues y ficha -->
+    <section class="vineta vineta--portada" id="portada" aria-label="Portada">
+      <div class="vineta__panel">
 
-    <!-- Prueba visual: antes / después -->
-    <section class="comparativa contenedor" aria-labelledby="comparativa-titulo">
-      <h2 id="comparativa-titulo" class="visualmente-oculto">El mismo documento antes y después de APONYM</h2>
-      <figure class="comparativa__marco vidrio">
-        <div class="comparativa__grid">
-          <div class="comparativa__lado">
-            <span class="comparativa__etiqueta">Original</span>
-            <p class="comparativa__texto">
-              Comparece doña <mark class="dato">María Soledad Fuentes Riquelme</mark>,
-              RUT <mark class="dato">12.345.678-9</mark>, domiciliada en
-              <mark class="dato">Av. Providencia 1234, depto 56</mark>, comuna de
-              Providencia, en la causa RIT <mark class="dato">C-1234-2026</mark>.
-            </p>
+        <div class="hero contenedor">
+          <p class="eyebrow"><span class="eyebrow__linea" aria-hidden="true"></span> Seudonimización local para documentos con datos personales</p>
+          <h1 class="hero__titulo">El nombre<br>no viaja.</h1>
+          <p class="hero__bajada">
+            APONYM reemplaza nombres, RUT, domicilios y datos identificatorios antes de que
+            el documento llegue a una IA, a un proveedor o a una auditoría. La llave para
+            volver a los originales queda en tu computador.
+          </p>
+          <div class="hero__acciones">
+            <a class="boton" href="#contacto">Pedir una demo</a>
+            <a class="boton boton--fantasma vidrio" href="#como-funciona">Ver cómo funciona</a>
           </div>
-          <div class="comparativa__lado">
-            <span class="comparativa__etiqueta">Copia para la IA</span>
-            <p class="comparativa__texto">
-              Comparece doña <span class="marcador">[NOMBRE-1-A7F3]</span>,
-              RUT <span class="marcador">[RUT-1-2B9C]</span>, domiciliada en
-              <span class="marcador">[DOMICILIO-1-7E14]</span>, comuna de
-              Providencia, en la causa RIT <span class="marcador">[RIT-1-0C55]</span>.
-            </p>
-          </div>
+          <p class="hero__sello">
+            <img src="assets/isotipo.png" alt="" width="20" height="20" aria-hidden="true">
+            <span>Sello APY · programa de escritorio para Windows · sin conexión</span>
+          </p>
         </div>
-        <figcaption class="comparativa__pie">
-          El mismo párrafo después de APONYM. La comuna se conserva porque define
-          competencia; el vínculo entre cada marcador y el dato original queda en la
-          llave, en tu computador.
-        </figcaption>
-      </figure>
-    </section>
 
-    <!-- Ficha del producto -->
-    <section class="ficha" aria-label="Requisitos y funcionamiento">
-      <div class="contenedor ficha__grid">
-        <div class="ficha__item vidrio">
-          <b>Sistema</b>
-          Windows 10 y 11
+        <section class="comparativa contenedor" aria-labelledby="comparativa-titulo">
+          <h2 id="comparativa-titulo" class="visualmente-oculto">El mismo documento antes y después de APONYM</h2>
+          <figure class="comparativa__marco vidrio">
+            <div class="comparativa__grid">
+              <div class="comparativa__lado">
+                <span class="comparativa__etiqueta">Original</span>
+                <p class="comparativa__texto">
+                  Comparece doña <mark class="dato">María Soledad Fuentes Riquelme</mark>,
+                  RUT <mark class="dato">12.345.678-9</mark>, domiciliada en
+                  <mark class="dato">Av. Providencia 1234, depto 56</mark>, comuna de
+                  Providencia, en la causa RIT <mark class="dato">C-1234-2026</mark>.
+                </p>
+              </div>
+              <div class="comparativa__lado">
+                <span class="comparativa__etiqueta">Copia para la IA</span>
+                <p class="comparativa__texto">
+                  Comparece doña <span class="marcador">[NOMBRE-1-A7F3]</span>,
+                  RUT <span class="marcador">[RUT-1-2B9C]</span>, domiciliada en
+                  <span class="marcador">[DOMICILIO-1-7E14]</span>, comuna de
+                  Providencia, en la causa RIT <span class="marcador">[RIT-1-0C55]</span>.
+                </p>
+              </div>
+            </div>
+            <figcaption class="comparativa__pie">
+              El mismo párrafo después de APONYM. La comuna se conserva porque define
+              competencia; el vínculo entre cada marcador y el dato original queda en la
+              llave, en tu computador.
+            </figcaption>
+          </figure>
+        </section>
+
+        <section class="ficha" aria-label="Requisitos y funcionamiento">
+          <div class="contenedor ficha__grid">
+            <div class="ficha__item vidrio">
+              <b>Sistema</b>
+              Windows 10 y 11
+            </div>
+            <div class="ficha__item vidrio">
+              <b>Formatos</b>
+              DOCX, PDF con texto, TXT y MD
+            </div>
+            <div class="ficha__item vidrio">
+              <b>Conexión</b>
+              Ninguna: no llama a servidores
+            </div>
+            <div class="ficha__item vidrio">
+              <b>Cuentas</b>
+              Ninguna: se activa con un código
+            </div>
+          </div>
+        </section>
+
+        <div class="vineta__controles">
+          <a class="vineta__control" href="#problema" aria-label="Viñeta siguiente: El problema">
+            <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </a>
         </div>
-        <div class="ficha__item vidrio">
-          <b>Formatos</b>
-          DOCX, PDF con texto, TXT y MD
-        </div>
-        <div class="ficha__item vidrio">
-          <b>Conexión</b>
-          Ninguna: no llama a servidores
-        </div>
-        <div class="ficha__item vidrio">
-          <b>Cuentas</b>
-          Ninguna: se activa con un código
-        </div>
+
       </div>
     </section>
 
     <!-- 2. El problema -->
-    <section class="problema contenedor">
-      <p class="problema__texto">
-        Consultar un caso real con una IA es cómodo. El problema es todo lo que viaja
-        con el documento: la persona, su RUT, su casa, el tribunal donde litiga. Y cuando
-        el documento sale del despacho, ya no alcanza con decir que se cuidó: hay que poder
-        mostrar qué se hizo.
-      </p>
-      <p class="problema__nota">
-        La Ley 21.719 entra en vigencia el 15 de octubre de 2027. La Ley 21.855, publicada
-        en el Diario Oficial el 23 de noviembre de 2026, prorrogó la fecha original del
-        1 de diciembre de 2026. La prórroga no posterga el deber de cuidado: una capa previa
-        de seudonimización reduce la exposición y deja constancia de la medida aplicada.
-      </p>
-    </section>
+    <section class="vineta" id="problema" aria-label="El problema">
+      <div class="vineta__panel">
 
-    <!-- 2b. Cumplimiento -->
-    <section id="cumplimiento" class="seccion contenedor franja franja--fria" aria-labelledby="cumplimiento-titulo">
-      <h2 id="cumplimiento-titulo" class="seccion__titulo">Cumplimiento que se puede mostrar</h2>
-      <p class="seccion__bajada">
-        APONYM no vende una certificación. Deja una medida técnica y una constancia de lo
-        aplicado para que tu organización pueda demostrar cómo trató los datos antes de
-        compartirlos.
-      </p>
-
-      <div class="cumplimiento">
-        <div class="cumplimiento__item vidrio">
-          <h3>Medida técnica</h3>
-          <p>Seudonimiza antes de que el documento salga del equipo. Nombres, RUT,
-          domicilios, contactos y datos identificatorios se reemplazan por marcadores.</p>
+        <div class="problema contenedor">
+          <p class="problema__texto">
+            Consultar un caso real con una IA es cómodo. El problema es todo lo que viaja
+            con el documento: la persona, su RUT, su casa, el tribunal donde litiga. Y cuando
+            el documento sale del despacho, ya no alcanza con decir que se cuidó: hay que poder
+            mostrar qué se hizo.
+          </p>
+          <p class="problema__nota">
+            La Ley 21.719 entra en vigencia el 15 de octubre de 2027. La Ley 21.855, publicada
+            en el Diario Oficial el 23 de noviembre de 2026, prorrogó la fecha original del
+            1 de diciembre de 2026. La prórroga no posterga el deber de cuidado: una capa previa
+            de seudonimización reduce la exposición y deja constancia de la medida aplicada.
+          </p>
         </div>
-        <div class="cumplimiento__item vidrio">
-          <h3>Constancia</h3>
-          <p>Cada documento deja un manifiesto con hash, conteos y avisos, más una llave
-          PDF con la tabla marcador → dato. El manifiesto no contiene datos personales.</p>
+
+        <div class="vineta__controles">
+          <a class="vineta__control" href="#portada" aria-label="Viñeta anterior: Portada">
+            <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </a>
+          <a class="vineta__control" href="#cumplimiento" aria-label="Viñeta siguiente: Cumplimiento">
+            <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </a>
         </div>
-        <div class="cumplimiento__item vidrio">
-          <h3>Límite explícito</h3>
-          <p>No certifica cumplimiento ni reemplaza el modelo de prevención, la evaluación
-          de impacto o la revisión humana. Es una pieza técnica dentro de tu sistema de
-          cumplimiento.</p>
-        </div>
-      </div>
 
-      <aside class="limite limite--frase">
-        <p class="limite__etiqueta">Alcance</p>
-        <p class="limite__frase"><strong>La ley no se cumple con una herramienta.</strong>
-        Se cumple con un sistema: políticas, roles, registro de actividades, evaluación de
-        riesgo y medidas técnicas. APONYM cubre una de esas medidas y deja evidencia de que
-        se aplicó.</p>
-      </aside>
-    </section>
-
-    <!-- 3. Cómo funciona -->
-    <section id="como-funciona" class="seccion contenedor franja franja--clara">
-      <h2 class="seccion__titulo">Cómo funciona</h2>
-      <p class="seccion__bajada">Dos carpetas y una llave. Nada más que aprender.</p>
-
-      <ol class="pasos">
-        <li class="paso vidrio">
-          <span class="paso__numero" aria-hidden="true">1</span>
-          <h3 class="paso__titulo">Deja el documento</h3>
-          <p>Arrastra el archivo <code>.docx</code>, <code>.pdf</code> con texto, <code>.md</code> o
-          <code>.txt</code> a la carpeta <code class="chip">1-DEJA-AQUI</code>. Si el caso tiene
-          nombres poco frecuentes, agrégalos en la lista del caso.</p>
-        </li>
-        <li class="paso vidrio">
-          <span class="paso__numero" aria-hidden="true">2</span>
-          <h3 class="paso__titulo">APONYM seudonimiza</h3>
-          <p>El documento queda en <code class="chip">2-SEUDONIMIZADO</code> como copia en DOCX
-          (y versión MD), sin autor, historial ni comentarios. En <code>llaves/</code> aparece
-          <code>LLAVE-&lt;CÓDIGO&gt;.pdf</code> con la tabla marcador → dato original, y un
-          manifiesto JSON con hashes, conteos y avisos.</p>
-        </li>
-        <li class="paso vidrio">
-          <span class="paso__numero" aria-hidden="true">3</span>
-          <h3 class="paso__titulo">Trabaja con la IA y restaura a mano</h3>
-          <p>Envía solo la copia seudonimizada. Con la respuesta en tu editor, reemplaza cada
-          marcador usando la llave y <kbd>Ctrl</kbd> + <kbd>H</kbd>. Esa restauración ocurre
-          fuera del programa y bajo tu revisión. APONYM no restaura automáticamente.</p>
-        </li>
-      </ol>
-
-      <div class="captura">
-        <figure class="captura__marco">
-          <picture>
-            <source media="(max-width: 640px)" srcset="assets/panel-mobile.png">
-            <img src="assets/panel.png" alt="Panel de APONYM en Windows con las dos etapas del flujo y la fila de acciones." width="1000" height="316" loading="lazy" decoding="async">
-          </picture>
-          <figcaption>El panel, tal como se instala: dos etapas y las acciones del flujo.</figcaption>
-        </figure>
-      </div>
-
-      <div class="llave vidrio">
-        <h3 class="llave__titulo">La llave que vuelve atrás</h3>
-        <p class="llave__bajada">Un PDF por caso, con la tabla marcador → dato. Se abre en tu computador.</p>
-        <dl class="llave__filas">
-          <div class="llave__fila"><dt>[NOMBRE-1-A7F3]</dt><dd>María Soledad Fuentes Riquelme</dd></div>
-          <div class="llave__fila"><dt>[RUT-1-2B9C]</dt><dd>12.345.678-9</dd></div>
-          <div class="llave__fila"><dt>[DOMICILIO-1-7E14]</dt><dd>Av. Providencia 1234, depto 56</dd></div>
-          <div class="llave__fila"><dt>[RIT-1-0C55]</dt><dd>C-1234-2026</dd></div>
-        </dl>
-      </div>
-
-      <aside class="limite" aria-labelledby="limite-titulo">
-        <p class="limite__etiqueta">Antes de enviar</p>
-        <h3 class="limite__titulo" id="limite-titulo">Lo que queda de tu lado</h3>
-        <p class="limite__entrada">La revisión final siempre es humana.</p>
-        <ol class="limite__lista">
-          <li><strong>Nombres que el motor no reconoce</strong> Se declaran en la lista del
-          caso: nombres poco frecuentes, alias, empresas y frases que deban conservarse.</li>
-          <li><strong>Imágenes, fotos y gráficos</strong> No se seudonimizan. APONYM los copia,
-          te dice cuántos son y en qué página del original están, y marca la entrega como
-          parcial. Tapar un rostro o un nombre impreso en un plano es trabajo tuyo, antes de
-          enviarlo.</li>
-          <li><strong>PDF escaneado</strong> Sin capa de texto no se procesa.</li>
-        </ol>
-      </aside>
-    </section>
-
-    <!-- 4. Qué hace y qué no hace -->
-    <section id="reemplaza" class="seccion seccion--tarjetas contenedor">
-      <h2 class="seccion__titulo">Qué hace y qué no hace</h2>
-      <p class="seccion__bajada">La decisión de qué ocultar no es estética: define si el documento
-        sigue sirviendo para litigar y qué puede afirmar tu organización después.</p>
-
-      <div class="dos-columnas">
-        <div class="columna">
-          <h3 class="columna__titulo">Hace</h3>
-          <ul class="lista lista--check">
-            <li>Reemplaza nombres, RUT (incluidas sociedades), correos, teléfonos, domicilios,
-              oficios, instituciones y RIT/RUC/Rol.</li>
-            <li>Conserva comunas y regiones, citas jurisprudenciales y las frases que declares
-              con <code>preservar:</code>.</li>
-            <li>Mantiene la estructura y el tipo de cada marcador, y entrega una copia en DOCX
-              (y versión MD) más un manifiesto y una llave PDF.</li>
-            <li>Aplica perfiles General, Judicial y SEA beta, y procesa lotes sin red y sin
-              cuentas.</li>
-          </ul>
-        </div>
-        <div class="columna">
-          <h3 class="columna__titulo">No hace</h3>
-          <ul class="lista lista--no">
-            <li>No anonimiza de forma irreversible: seudonimiza y deja el vínculo en la llave.</li>
-            <li>No restaura automáticamente: la restauración es manual, con la llave.</li>
-            <li>No procesa PDF escaneado sin capa de texto.</li>
-            <li>No devuelve un PDF equivalente: la salida es DOCX y MD.</li>
-            <li>No seudonimiza imágenes, fotos o gráficos: los copia y los marca como pendientes.</li>
-            <li>No tapa rostros, sellos o nombres impresos en una imagen.</li>
-            <li>No certifica cumplimiento ni sustituye la revisión humana o la evaluación de
-              impacto.</li>
-            <li>No es multiusuario, API o servidor: es un programa de escritorio para Windows.</li>
-          </ul>
-        </div>
       </div>
     </section>
 
-    <!-- 4b. Tres formas de hacerlo -->
-    <section id="comparacion" class="seccion contenedor franja franja--fria" aria-labelledby="comparacion-titulo">
-      <h2 id="comparacion-titulo" class="seccion__titulo">Tres formas de hacerlo</h2>
-      <p class="seccion__bajada">La diferencia no es la IA. Es dónde queda el vínculo.</p>
+    <!-- 3. Cumplimiento -->
+    <section class="vineta vineta--cumplimiento" id="cumplimiento" aria-label="Cumplimiento">
+      <div class="vineta__panel">
 
-      <table class="tabla">
-        <caption class="visualmente-oculto">Comparación de tres formas de usar IA con documentos con datos personales</caption>
-        <thead>
-          <tr>
-            <th scope="col" class="t-criterio">Criterio</th>
-            <th scope="col" class="t-riesgo">Subir el documento a la IA</th>
-            <th scope="col" class="t-manual">Anonimizar a mano</th>
-            <th scope="col" class="t-aponym">APONYM</th>
-          </tr>
-        </thead>
-        <tbody>
-            <tr>
-              <th scope="row">Riesgo de exponer datos</th>
-              <td data-criterio="Riesgo de exponer datos">Alto</td>
-              <td data-criterio="Riesgo de exponer datos">Medio</td>
-              <td data-criterio="Riesgo de exponer datos" class="col-ap">Menor, con la llave local</td>
-            </tr>
-            <tr>
-              <th scope="row">Tiempo por documento</th>
-              <td data-criterio="Tiempo por documento">Segundos</td>
-              <td data-criterio="Tiempo por documento">Minutos</td>
-              <td data-criterio="Tiempo por documento" class="col-ap">Segundos</td>
-            </tr>
-            <tr>
-              <th scope="row">Se puede volver atrás</th>
-              <td data-criterio="Se puede volver atrás">No</td>
-              <td data-criterio="Se puede volver atrás">Difícil</td>
-              <td data-criterio="Se puede volver atrás" class="col-ap">Sí, con la llave</td>
-            </tr>
-            <tr>
-              <th scope="row">Dónde quedan los datos</th>
-              <td data-criterio="Dónde quedan los datos">En el proveedor</td>
-              <td data-criterio="Dónde quedan los datos">En tu equipo</td>
-              <td data-criterio="Dónde quedan los datos" class="col-ap">En tu equipo</td>
-            </tr>
-            <tr>
-              <th scope="row">Consistencia entre documentos</th>
-              <td data-criterio="Consistencia entre documentos">No aplica</td>
-              <td data-criterio="Consistencia entre documentos">Baja</td>
-              <td data-criterio="Consistencia entre documentos" class="col-ap">Por documento</td>
-            </tr>
-            <tr class="fila-fin">
-              <th scope="row">Constancia de lo aplicado</th>
-              <td data-criterio="Constancia de lo aplicado">No</td>
-              <td data-criterio="Constancia de lo aplicado">No</td>
-              <td data-criterio="Constancia de lo aplicado" class="col-ap">Manifiesto + llave</td>
-            </tr>
-        </tbody>
-      </table>
-      <p class="tabla__nota">Comparación referencial. El riesgo final depende de cómo se use cada
-        método. APONYM aplica el mismo criterio a todos los documentos; cada documento recibe un
-        código propio para que la llave no se cruce.</p>
-    </section>
+        <section class="seccion contenedor franja franja--fria" aria-labelledby="cumplimiento-titulo">
+          <h2 id="cumplimiento-titulo" class="seccion__titulo">Cumplimiento que se puede mostrar</h2>
+          <p class="seccion__bajada">
+            APONYM no vende una certificación. Deja una medida técnica y una constancia de lo
+            aplicado para que tu organización pueda demostrar cómo trató los datos antes de
+            compartirlos.
+          </p>
 
-    <!-- 5. Local por diseño -->
-    <section id="local" class="banda">
-      <div class="contenedor">
-        <h2 class="banda__titulo">Local por diseño</h2>
-        <div class="banda__grid">
-          <div class="vidrio--oscuro">
-            <h3>Sin red</h3>
-            <p>No llama a ningún servidor, no tiene telemetría y no actualiza nada por su cuenta.</p>
+          <div class="cumplimiento">
+            <div class="cumplimiento__item vidrio">
+              <h3>Medida técnica</h3>
+              <p>Seudonimiza antes de que el documento salga del equipo. Nombres, RUT,
+              domicilios, contactos y datos identificatorios se reemplazan por marcadores.</p>
+            </div>
+            <div class="cumplimiento__item vidrio">
+              <h3>Constancia</h3>
+              <p>Cada documento deja un manifiesto con hash, conteos y avisos, más una llave
+              PDF con la tabla marcador → dato. El manifiesto no contiene datos personales.</p>
+            </div>
+            <div class="cumplimiento__item vidrio">
+              <h3>Límite explícito</h3>
+              <p>No certifica cumplimiento ni reemplaza el modelo de prevención, la evaluación
+              de impacto o la revisión humana. Es una pieza técnica dentro de tu sistema de
+              cumplimiento.</p>
+            </div>
           </div>
-          <div class="vidrio--oscuro">
-            <h3>Sin cuentas</h3>
-            <p>Se activa con un código en el equipo. No hay registro, ni login, ni panel en la nube.</p>
+
+          <aside class="limite limite--frase">
+            <p class="limite__etiqueta">Alcance</p>
+            <p class="limite__frase"><strong>La ley no se cumple con una herramienta.</strong>
+            Se cumple con un sistema: políticas, roles, registro de actividades, evaluación de
+            riesgo y medidas técnicas. APONYM cubre una de esas medidas y deja evidencia de que
+            se aplicó.</p>
+          </aside>
+        </section>
+
+        <div class="vineta__controles">
+          <a class="vineta__control" href="#problema" aria-label="Viñeta anterior: El problema">
+            <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </a>
+          <a class="vineta__control" href="#como-funciona" aria-label="Viñeta siguiente: Cómo funciona">
+            <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </a>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- 4. Como funciona: pasos y captura -->
+    <section class="vineta vineta--como-funciona" id="como-funciona" aria-label="Cómo funciona">
+      <div class="vineta__panel">
+
+        <section class="seccion contenedor franja franja--clara">
+          <h2 class="seccion__titulo">Cómo funciona</h2>
+          <p class="seccion__bajada">Dos carpetas y una llave. Nada más que aprender.</p>
+
+          <ol class="pasos">
+            <li class="paso vidrio">
+              <span class="paso__numero" aria-hidden="true">1</span>
+              <h3 class="paso__titulo">Deja el documento</h3>
+              <p>Arrastra el archivo <code>.docx</code>, <code>.pdf</code> con texto, <code>.md</code> o
+              <code>.txt</code> a la carpeta <code class="chip">1-DEJA-AQUI</code>. Si el caso tiene
+              nombres poco frecuentes, agrégalos en la lista del caso.</p>
+            </li>
+            <li class="paso vidrio">
+              <span class="paso__numero" aria-hidden="true">2</span>
+              <h3 class="paso__titulo">APONYM seudonimiza</h3>
+              <p>El documento queda en <code class="chip">2-SEUDONIMIZADO</code> como copia en DOCX
+              (y versión MD), sin autor, historial ni comentarios. En <code>llaves/</code> aparece
+              <code>LLAVE-&lt;CÓDIGO&gt;.pdf</code> con la tabla marcador → dato original, y un
+              manifiesto JSON con hashes, conteos y avisos.</p>
+            </li>
+            <li class="paso vidrio">
+              <span class="paso__numero" aria-hidden="true">3</span>
+              <h3 class="paso__titulo">Trabaja con la IA y restaura a mano</h3>
+              <p>Envía solo la copia seudonimizada. Con la respuesta en tu editor, reemplaza cada
+              marcador usando la llave y <kbd>Ctrl</kbd> + <kbd>H</kbd>. Esa restauración ocurre
+              fuera del programa y bajo tu revisión. APONYM no restaura automáticamente.</p>
+            </li>
+          </ol>
+
+          <div class="captura">
+            <figure class="captura__marco">
+              <picture>
+                <source media="(max-width: 640px)" srcset="assets/panel-mobile.png">
+                <img src="assets/panel.png" alt="Panel de APONYM en Windows con las dos etapas del flujo y la fila de acciones." width="1000" height="316" loading="lazy" decoding="async">
+              </picture>
+              <figcaption>El panel, tal como se instala: dos etapas y las acciones del flujo.</figcaption>
+            </figure>
           </div>
-          <div class="vidrio--oscuro">
-            <h3>La llave se queda</h3>
-            <p>El mapa queda en una carpeta local fuera de OneDrive. La llave PDF se guarda en
-              tu equipo y APONYM no la envía a servidores. Revisa que la carpeta de llaves no
-              esté sincronizada con OneDrive.</p>
+        </section>
+
+        <div class="vineta__controles">
+          <a class="vineta__control" href="#cumplimiento" aria-label="Viñeta anterior: Cumplimiento">
+            <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </a>
+          <a class="vineta__control" href="#la-llave" aria-label="Viñeta siguiente: La llave y lo que queda de tu lado">
+            <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </a>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- 5. La llave y lo que queda de tu lado -->
+    <section class="vineta vineta--la-llave" id="la-llave" aria-label="La llave y lo que queda de tu lado">
+      <div class="vineta__panel">
+
+        <div class="seccion contenedor franja franja--clara">
+          <h2 class="visualmente-oculto">La llave y lo que queda de tu lado</h2>
+
+          <div class="llave vidrio">
+            <h3 class="llave__titulo">La llave que vuelve atrás</h3>
+            <p class="llave__bajada">Un PDF por caso, con la tabla marcador → dato. Se abre en tu computador.</p>
+            <dl class="llave__filas">
+              <div class="llave__fila"><dt>[NOMBRE-1-A7F3]</dt><dd>María Soledad Fuentes Riquelme</dd></div>
+              <div class="llave__fila"><dt>[RUT-1-2B9C]</dt><dd>12.345.678-9</dd></div>
+              <div class="llave__fila"><dt>[DOMICILIO-1-7E14]</dt><dd>Av. Providencia 1234, depto 56</dd></div>
+              <div class="llave__fila"><dt>[RIT-1-0C55]</dt><dd>C-1234-2026</dd></div>
+            </dl>
+          </div>
+
+          <aside class="limite" aria-labelledby="limite-titulo">
+            <p class="limite__etiqueta">Antes de enviar</p>
+            <h3 class="limite__titulo" id="limite-titulo">Lo que queda de tu lado</h3>
+            <p class="limite__entrada">La revisión final siempre es humana.</p>
+            <ol class="limite__lista">
+              <li><strong>Nombres que el motor no reconoce</strong> Se declaran en la lista del
+              caso: nombres poco frecuentes, alias, empresas y frases que deban conservarse.</li>
+              <li><strong>Imágenes, fotos y gráficos</strong> No se seudonimizan. APONYM los copia,
+              te dice cuántos son y en qué página del original están, y marca la entrega como
+              parcial. Tapar un rostro o un nombre impreso en un plano es trabajo tuyo, antes de
+              enviarlo.</li>
+              <li><strong>PDF escaneado</strong> Sin capa de texto no se procesa.</li>
+            </ol>
+          </aside>
+        </div>
+
+        <div class="vineta__controles">
+          <a class="vineta__control" href="#como-funciona" aria-label="Viñeta anterior: Cómo funciona">
+            <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </a>
+          <a class="vineta__control" href="#reemplaza" aria-label="Viñeta siguiente: Qué hace y qué no hace">
+            <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </a>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- 6. Que hace y que no hace -->
+    <section class="vineta vineta--reemplaza" id="reemplaza" aria-label="Qué hace y qué no hace">
+      <div class="vineta__panel">
+
+        <div class="seccion seccion--tarjetas contenedor">
+          <h2 class="seccion__titulo">Qué hace y qué no hace</h2>
+          <p class="seccion__bajada">La decisión de qué ocultar no es estética: define si el documento
+            sigue sirviendo para litigar y qué puede afirmar tu organización después.</p>
+
+          <div class="dos-columnas">
+            <div class="columna">
+              <h3 class="columna__titulo">Hace</h3>
+              <ul class="lista lista--check">
+                <li>Reemplaza nombres, RUT (incluidas sociedades), correos, teléfonos, domicilios,
+                  oficios, instituciones y RIT/RUC/Rol.</li>
+                <li>Conserva comunas y regiones, citas jurisprudenciales y las frases que declares
+                  con <code>preservar:</code>.</li>
+                <li>Mantiene la estructura y el tipo de cada marcador, y entrega una copia en DOCX
+                  (y versión MD) más un manifiesto y una llave PDF.</li>
+                <li>Aplica perfiles General, Judicial y SEA beta, y procesa lotes sin red y sin
+                  cuentas.</li>
+              </ul>
+            </div>
+            <div class="columna">
+              <h3 class="columna__titulo">No hace</h3>
+              <ul class="lista lista--no">
+                <li>No anonimiza de forma irreversible: seudonimiza y deja el vínculo en la llave.</li>
+                <li>No restaura automáticamente: la restauración es manual, con la llave.</li>
+                <li>No procesa PDF escaneado sin capa de texto.</li>
+                <li>No devuelve un PDF equivalente: la salida es DOCX y MD.</li>
+                <li>No seudonimiza imágenes, fotos o gráficos: los copia y los marca como pendientes.</li>
+                <li>No tapa rostros, sellos o nombres impresos en una imagen.</li>
+                <li>No certifica cumplimiento ni sustituye la revisión humana o la evaluación de
+                  impacto.</li>
+                <li>No es multiusuario, API o servidor: es un programa de escritorio para Windows.</li>
+              </ul>
+            </div>
           </div>
         </div>
-        <p class="banda__nota">
-          APONYM aplica seudonimización en el sentido del artículo 2 letra l) de la Ley 21.719:
-          los datos se reemplazan y el vínculo queda en un mapa separado, en poder de quien usa el
-          programa. No es anonimización irreversible y no reemplaza el criterio legal ni las
-          obligaciones de la organización.
-        </p>
+
+        <div class="vineta__controles">
+          <a class="vineta__control" href="#la-llave" aria-label="Viñeta anterior: La llave y lo que queda de tu lado">
+            <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </a>
+          <a class="vineta__control" href="#comparacion" aria-label="Viñeta siguiente: Tres formas de hacerlo">
+            <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </a>
+        </div>
+
       </div>
     </section>
 
-    <!-- 5b. Para quién -->
-    <section class="seccion contenedor" aria-labelledby="publico-titulo">
-      <h2 id="publico-titulo" class="seccion__titulo">Para quién es</h2>
-      <div class="publico">
-        <div class="publico__tarjeta publico__tarjeta--ocre">
-          <h3>Despachos jurídicos</h3>
-          <p>Litigios, due diligence y consultas con IA sin sacar el caso del equipo.</p>
+    <!-- 7. Tres formas de hacerlo -->
+    <section class="vineta vineta--comparacion" id="comparacion" aria-label="Tres formas de hacerlo">
+      <div class="vineta__panel">
+
+        <div class="seccion contenedor franja franja--fria">
+          <h2 id="comparacion-titulo" class="seccion__titulo">Tres formas de hacerlo</h2>
+          <p class="seccion__bajada">La diferencia no es la IA. Es dónde queda el vínculo.</p>
+
+          <table class="tabla">
+            <caption class="visualmente-oculto">Comparación de tres formas de usar IA con documentos con datos personales</caption>
+            <thead>
+              <tr>
+                <th scope="col" class="t-criterio">Criterio</th>
+                <th scope="col" class="t-riesgo">Subir el documento a la IA</th>
+                <th scope="col" class="t-manual">Anonimizar a mano</th>
+                <th scope="col" class="t-aponym">APONYM</th>
+              </tr>
+            </thead>
+            <tbody>
+                <tr>
+                  <th scope="row">Riesgo de exponer datos</th>
+                  <td data-criterio="Riesgo de exponer datos">Alto</td>
+                  <td data-criterio="Riesgo de exponer datos">Medio</td>
+                  <td data-criterio="Riesgo de exponer datos" class="col-ap">Menor, con la llave local</td>
+                </tr>
+                <tr>
+                  <th scope="row">Tiempo por documento</th>
+                  <td data-criterio="Tiempo por documento">Segundos</td>
+                  <td data-criterio="Tiempo por documento">Minutos</td>
+                  <td data-criterio="Tiempo por documento" class="col-ap">Segundos</td>
+                </tr>
+                <tr>
+                  <th scope="row">Se puede volver atrás</th>
+                  <td data-criterio="Se puede volver atrás">No</td>
+                  <td data-criterio="Se puede volver atrás">Difícil</td>
+                  <td data-criterio="Se puede volver atrás" class="col-ap">Sí, con la llave</td>
+                </tr>
+                <tr>
+                  <th scope="row">Dónde quedan los datos</th>
+                  <td data-criterio="Dónde quedan los datos">En el proveedor</td>
+                  <td data-criterio="Dónde quedan los datos">En tu equipo</td>
+                  <td data-criterio="Dónde quedan los datos" class="col-ap">En tu equipo</td>
+                </tr>
+                <tr>
+                  <th scope="row">Consistencia entre documentos</th>
+                  <td data-criterio="Consistencia entre documentos">No aplica</td>
+                  <td data-criterio="Consistencia entre documentos">Baja</td>
+                  <td data-criterio="Consistencia entre documentos" class="col-ap">Por documento</td>
+                </tr>
+                <tr class="fila-fin">
+                  <th scope="row">Constancia de lo aplicado</th>
+                  <td data-criterio="Constancia de lo aplicado">No</td>
+                  <td data-criterio="Constancia de lo aplicado">No</td>
+                  <td data-criterio="Constancia de lo aplicado" class="col-ap">Manifiesto + llave</td>
+                </tr>
+            </tbody>
+          </table>
+          <p class="tabla__nota">Comparación referencial. El riesgo final depende de cómo se use cada
+            método. APONYM aplica el mismo criterio a todos los documentos; cada documento recibe un
+            código propio para que la llave no se cruce.</p>
         </div>
-        <div class="publico__tarjeta publico__tarjeta--verde">
-          <h3>Empresas con datos de clientes</h3>
-          <p>RRHH, salud, educación o cobranza: seudonimiza antes de compartir con proveedores
-            o modelos.</p>
+
+        <div class="vineta__controles">
+          <a class="vineta__control" href="#reemplaza" aria-label="Viñeta anterior: Qué hace y qué no hace">
+            <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </a>
+          <a class="vineta__control" href="#local" aria-label="Viñeta siguiente: Local por diseño y para quién es">
+            <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </a>
         </div>
-        <div class="publico__tarjeta publico__tarjeta--teal">
-          <h3>Instituciones y consultoras</h3>
-          <p>Auditorías, transparencia y procesos con datos sensibles, con una constancia
-            técnica de lo aplicado.</p>
-        </div>
+
       </div>
-      <p class="tabla__nota">También se usa en docencia y clínicas jurídicas, con revisión del
-        profesor.</p>
     </section>
 
-    <!-- 6. Equipo -->
-    <section class="equipo-seccion">
-    <div class="seccion contenedor">
-      <h2 class="seccion__titulo">Quiénes lo hacemos</h2>
-      <div class="equipo">
-        <div class="persona vidrio">
-          <span class="persona__inicial" aria-hidden="true">D</span>
-          <div>
-            <h3>Damián Pinto</h3>
-            <p>Derecho. Diseña y desarrolla el programa; define qué se oculta y qué se conserva
-              en cada capa.</p>
+    <!-- 8. Local por diseno y para quien (panel oscuro) -->
+    <section class="vineta vineta--oscura" id="local" aria-label="Local por diseño y para quién es">
+      <div class="vineta__panel">
+
+        <div class="banda">
+          <div class="contenedor">
+            <h2 class="banda__titulo">Local por diseño</h2>
+            <div class="banda__grid">
+              <div class="vidrio--oscuro">
+                <h3>Sin red</h3>
+                <p>No llama a ningún servidor, no tiene telemetría y no actualiza nada por su cuenta.</p>
+              </div>
+              <div class="vidrio--oscuro">
+                <h3>Sin cuentas</h3>
+                <p>Se activa con un código en el equipo. No hay registro, ni login, ni panel en la nube.</p>
+              </div>
+              <div class="vidrio--oscuro">
+                <h3>La llave se queda</h3>
+                <p>El mapa queda en una carpeta local fuera de OneDrive. La llave PDF se guarda en
+                  tu equipo y APONYM no la envía a servidores. Revisa que la carpeta de llaves no
+                  esté sincronizada con OneDrive.</p>
+              </div>
+            </div>
+            <p class="banda__nota">
+              APONYM aplica seudonimización en el sentido del artículo 2 letra l) de la Ley 21.719:
+              los datos se reemplazan y el vínculo queda en un mapa separado, en poder de quien usa el
+              programa. No es anonimización irreversible y no reemplaza el criterio legal ni las
+              obligaciones de la organización.
+            </p>
           </div>
         </div>
-        <div class="persona vidrio">
-          <span class="persona__inicial" aria-hidden="true">H</span>
-          <div>
-            <h3>Hugo Cariaga</h3>
-            <p>Informática. Audita el código y prueba el instalador en equipos limpios antes de
-              cada entrega.</p>
+
+        <section class="seccion contenedor" aria-labelledby="publico-titulo">
+          <h2 id="publico-titulo" class="seccion__titulo">Para quién es</h2>
+          <div class="publico">
+            <div class="publico__tarjeta publico__tarjeta--ocre">
+              <h3>Despachos jurídicos</h3>
+              <p>Litigios, due diligence y consultas con IA sin sacar el caso del equipo.</p>
+            </div>
+            <div class="publico__tarjeta publico__tarjeta--verde">
+              <h3>Empresas con datos de clientes</h3>
+              <p>RRHH, salud, educación o cobranza: seudonimiza antes de compartir con proveedores
+                o modelos.</p>
+            </div>
+            <div class="publico__tarjeta publico__tarjeta--teal">
+              <h3>Instituciones y consultoras</h3>
+              <p>Auditorías, transparencia y procesos con datos sensibles, con una constancia
+                técnica de lo aplicado.</p>
+            </div>
           </div>
+          <p class="tabla__nota">También se usa en docencia y clínicas jurídicas, con revisión del
+            profesor.</p>
+        </section>
+
+        <div class="vineta__controles">
+          <a class="vineta__control" href="#comparacion" aria-label="Viñeta anterior: Tres formas de hacerlo">
+            <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </a>
+          <a class="vineta__control" href="#equipo-contacto" aria-label="Viñeta siguiente: Quiénes lo hacemos y contacto">
+            <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </a>
         </div>
+
       </div>
-      <p class="equipo__frase">El derecho pone el criterio; la informática pone el método.</p>
-    </div>
     </section>
 
-    <!-- 7. Contacto -->
-    <section id="contacto" class="contacto contenedor vidrio">
-      <h2 class="contacto__titulo">¿Lo vemos con un caso tuyo?</h2>
-      <p class="contacto__texto">
-        Una demo de veinte minutos: se toma un documento de ejemplo con la estructura de tus
-        casos, se seudonimiza y se muestran la llave y el manifiesto. También revisamos el
-        encaje técnico con tu política de privacidad. Si el flujo no te sirve, lo sabrás en
-        esa media hora.
-      </p>
-      <div class="contacto__acciones">
-        <a class="boton" href="mailto:dpintovillaseca@gmail.com?subject=Demo%20APONYM">Escribir un correo</a>
-        <a class="boton boton--fantasma vidrio" href="https://wa.me/56950669232">WhatsApp</a>
+    <!-- 9. Equipo y contacto -->
+    <section class="vineta" id="equipo-contacto" aria-label="Quiénes lo hacemos y contacto">
+      <div class="vineta__panel">
+
+        <div class="equipo-seccion">
+          <div class="seccion contenedor">
+            <h2 class="seccion__titulo">Quiénes lo hacemos</h2>
+            <div class="equipo">
+              <div class="persona vidrio">
+                <span class="persona__inicial" aria-hidden="true">D</span>
+                <div>
+                  <h3>Damián Pinto</h3>
+                  <p>Derecho. Diseña y desarrolla el programa; define qué se oculta y qué se conserva
+                    en cada capa.</p>
+                </div>
+              </div>
+              <div class="persona vidrio">
+                <span class="persona__inicial" aria-hidden="true">H</span>
+                <div>
+                  <h3>Hugo Cariaga</h3>
+                  <p>Informática. Audita el código y prueba el instalador en equipos limpios antes de
+                    cada entrega.</p>
+                </div>
+              </div>
+            </div>
+            <p class="equipo__frase">El derecho pone el criterio; la informática pone el método.</p>
+          </div>
+        </div>
+
+        <section id="contacto" class="contacto contenedor vidrio">
+          <h2 class="contacto__titulo">¿Lo vemos con un caso tuyo?</h2>
+          <p class="contacto__texto">
+            Una demo de veinte minutos: se toma un documento de ejemplo con la estructura de tus
+            casos, se seudonimiza y se muestran la llave y el manifiesto. También revisamos el
+            encaje técnico con tu política de privacidad. Si el flujo no te sirve, lo sabrás en
+            esa media hora.
+          </p>
+          <div class="contacto__acciones">
+            <a class="boton" href="mailto:dpintovillaseca@gmail.com?subject=Demo%20APONYM">Escribir un correo</a>
+            <a class="boton boton--fantasma vidrio" href="https://wa.me/56950669232">WhatsApp</a>
+          </div>
+        </section>
+
+        <div class="vineta__controles">
+          <a class="vineta__control" href="#local" aria-label="Viñeta anterior: Local por diseño y para quién es">
+            <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </a>
+        </div>
+
       </div>
     </section>
 
@@ -439,7 +571,3 @@
 
 </body>
 </html>
-
-
-
-

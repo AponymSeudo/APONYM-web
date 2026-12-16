@@ -7,6 +7,11 @@ dependencias y sin terceros: solo HTML, una hoja de estilos y los PNG de marca.
 
 Doble clic en `index.html`. Se abre en el navegador; no necesita servidor.
 
+En escritorio (>= 901 px) la página es un carril horizontal de 9 viñetas de
+vidrio: se navega con el menú, las flechas anterior/siguiente de cada viñeta o
+el teclado (flechas con el carril enfocado). En móvil y tablet (<= 900 px) sigue
+siendo un documento vertical. Detalle en `DESIGN.md`.
+
 Publicado con GitHub Pages desde `AponymSeudo/APONYM-web` (rama `main`, raíz).
 Preview: `https://aponymseudo.github.io/APONYM-web/`.
 
@@ -29,6 +34,7 @@ caracteres tipográficos prohibidos en la landing.
 | `eula.html` | Condiciones de uso. **Generado**: no editar a mano. |
 | `herramientas/eula_html.py` | Regenera `eula.html` desde `../ANONIMIZADOR/docs/EULA.md`. |
 | `herramientas/verificar_sitio.py` | Gate de enlaces, recursos externos, scripts y tipografía. |
+| `DESIGN.md` | Reglas de diseño (vidrio, movimiento, QA), créditos y runbook de Playwright CLI. |
 | `assets/` | Wordmark claro y oscuro, isotipo, icono y captura real del panel. |
 | `robots.txt` | `Disallow: /` hasta que se autorice publicar. |
 

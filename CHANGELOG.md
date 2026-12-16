@@ -1,5 +1,11 @@
 # Changelog
 
+## 2026-12-16
+
+- Escritorio (>= 901 px): la landing pasa a un carril horizontal de 9 vinetas de vidrio con `scroll-snap`, anclas del nav, flechas anterior/siguiente y teclado; en movil y tablet (<= 900 px) sigue el documento vertical. Sin JavaScript.
+- Accesibilidad: skip link, blancos tactiles de 44 px en <= 900 px, `:active` en botones y controles, hovers bajo `(hover: hover) and (pointer: fine)`, reduced-motion con snap sin smooth.
+- Se agrega `DESIGN.md` (reglas de vidrio, movimiento y QA, creditos y runbook de Playwright CLI) y se actualiza `AGENTS.md`.
+
 ## 2026-12-07
 
 - Avisos de la landing: el parrafo de alcance y la nota de limites pasan a tarjeta editorial con etiqueta, titulo serif y lista numerada; el texto se divide en tres comprobaciones sin perder ninguna advertencia. Se retira `.seccion__alerta`.
