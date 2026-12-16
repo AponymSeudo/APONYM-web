@@ -1247,6 +1247,17 @@ kbd { border: 1px solid var(--borde); background: var(--papel); }
 /* ---------- escritorio: carril de vinetas ---------- */
 
 @media (min-width: 901px) {
+  :root {
+    /* Ancho de vineta menor que el carril: la vecina asoma a cada lado. */
+    --vineta-ancho: min(85vw, 1180px);
+    --vineta-hueco: clamp(16px, 1.6vw, 28px);
+    --panel-pad: clamp(28px, 3.4vw, 48px);
+    --sombra-vidrio:
+      0 1px 2px rgba(19, 32, 42, .06),
+      0 16px 32px -18px rgba(34, 59, 71, .22),
+      0 44px 80px -44px rgba(34, 59, 71, .40);
+  }
+
   html, body { height: 100%; }
 
   body {
@@ -1256,14 +1267,45 @@ kbd { border: 1px solid var(--borde); background: var(--papel); }
     overflow: hidden;
   }
 
-  .cabecera { flex: none; }
+  .cabecera {
+    flex: none;
+    box-shadow: inset 0 -1px 0 rgba(255, 255, 255, .60);
+  }
+  .cabecera__fila,
+  .pie__fila {
+    max-width: var(--vineta-ancho);
+    padding-left: var(--panel-pad);
+    padding-right: var(--panel-pad);
+  }
   .cabecera__fila { padding-top: 10px; padding-bottom: 10px; }
   .marca img { width: 150px; }
+
+  /* nav: pastillas discretas; la CTA es el unico relleno */
+  .nav { gap: 2px; }
+  .nav a {
+    padding: 7px 13px;
+    border-radius: 999px;
+    transition: background-color .15s ease, color .15s ease, transform .16s cubic-bezier(0.23, 1, 0.32, 1);
+  }
+  .nav a:active { transform: scale(0.97); }
+  .nav a.nav__cta {
+    margin-left: 10px;
+    padding: 7px 16px;
+    border-bottom: 0;
+    background: var(--tinta);
+    color: var(--papel) !important;
+    font-weight: 600;
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, .16), 0 1px 2px rgba(19, 32, 42, .22);
+  }
 
   .carril {
     flex: 1 1 auto;
     min-height: 0;
     display: flex;
+    align-self: center;
+    width: min(100vw, 1920px);
+    gap: var(--vineta-hueco);
+    padding-inline: calc((min(100vw, 1920px) - var(--vineta-ancho)) / 2);
     overflow-x: auto;
     overflow-y: hidden;
     scroll-snap-type: x mandatory;
@@ -1275,39 +1317,85 @@ kbd { border: 1px solid var(--borde); background: var(--papel); }
   .carril::-webkit-scrollbar { display: none; }
 
   .vineta {
-    flex: 0 0 100%;
+    flex: 0 0 var(--vineta-ancho);
     min-width: 0;
     height: 100%;
     display: flex;
+    flex-direction: column;
     overflow-y: auto;
     overflow-x: hidden;
-    scroll-snap-align: start;
+    scroll-snap-align: center;
     scroll-snap-stop: always;
-    padding: 12px 32px;
+    padding: 12px 0;
     scrollbar-width: thin;
   }
 
+  /* Vidrio: tinte sutil por zona, especular, luz de borde de 1 px, segundo
+     borde interior y sombra con offset y tinte (nunca halo). Todas las
+     vinetas miden lo mismo para que los controles no salten. */
   .vineta__panel {
+    position: relative;
+    isolation: isolate;
+    flex: 1 0 auto;
+    display: flex;
+    flex-direction: column;
     width: 100%;
-    max-width: 1180px;
-    margin: auto;
-    padding: 20px 0 22px;
-    background: var(--vidrio);
-    border: 1px solid var(--vidrio-borde);
-    border-radius: 20px;
-    box-shadow: var(--sombra), inset 0 1px 0 rgba(255, 255, 255, .75);
-    -webkit-backdrop-filter: blur(var(--blur)) saturate(120%);
-    backdrop-filter: blur(var(--blur)) saturate(120%);
+    padding: 22px 0 18px;
+    background:
+      radial-gradient(88% 68% at 100% 100%, var(--tinte-cristal, rgba(242, 240, 234, .26)), transparent 72%),
+      rgba(255, 255, 255, .60);
+    border: 1px solid rgba(19, 32, 42, .11);
+    border-radius: 22px;
+    box-shadow:
+      inset 0 1px 0 rgba(255, 255, 255, .86),
+      inset 0 0 0 1px rgba(255, 255, 255, .34),
+      inset 0 -1px 0 rgba(19, 32, 42, .04),
+      var(--sombra-vidrio);
+    -webkit-backdrop-filter: blur(18px) saturate(140%);
+    backdrop-filter: blur(18px) saturate(140%);
   }
 
-  .vineta__panel .contenedor:not(.contacto) { padding-left: 44px; padding-right: 44px; }
+  /* tinte leve de cristal por zona (misma paleta, sin romper sobriedad) */
+  .vineta--portada,
+  #equipo-contacto { --tinte-cristal: rgba(226, 220, 205, .24); }
+  #problema,
+  .vineta--cumplimiento,
+  .vineta--comparacion { --tinte-cristal: rgba(220, 229, 232, .36); }
+
+  /* especular tenue, de arriba-izquierda a abajo-derecha, bajo el contenido */
+  .vineta__panel::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    border-radius: inherit;
+    pointer-events: none;
+    background: linear-gradient(135deg, rgba(255, 255, 255, .52) 0%, rgba(255, 255, 255, .08) 28%, rgba(255, 255, 255, 0) 62%, rgba(255, 255, 255, .22) 100%);
+  }
+
+  /* contenido centrado en alto; controles anclados abajo */
+  .vineta .vineta__panel > :first-child { margin-top: auto; }
+
+  .vineta__panel .contenedor:not(.contacto) {
+    max-width: none;
+    padding-left: var(--panel-pad);
+    padding-right: var(--panel-pad);
+  }
 
   .vineta .seccion { padding-top: 0; padding-bottom: 0; }
   .vineta .franja { background: none; box-shadow: none; clip-path: none; }
 
-  .vineta__panel .vidrio:not(.contacto):not(.boton) {
-    background: rgba(255, 255, 255, .5);
-    box-shadow: none;
+  /* sin anidar vidrio con vidrio dentro del panel */
+  .vineta__panel .vidrio:not(.contacto):not(.boton),
+  .vineta__panel .limite {
+    background: rgba(255, 255, 255, .52);
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, .65);
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+  }
+  .vineta__panel .limite { max-width: none; }
+  .vineta__panel .paso__numero,
+  .vineta__panel .lista li {
     -webkit-backdrop-filter: none;
     backdrop-filter: none;
   }
@@ -1327,15 +1415,15 @@ kbd { border: 1px solid var(--borde); background: var(--papel); }
   .vineta--portada .comparativa__texto { line-height: 1.6; }
   .vineta--portada .ficha { margin-top: 6px; }
   .vineta--portada .ficha__grid { padding-top: 2px; padding-bottom: 2px; gap: 12px; }
-  .vineta--portada .ficha__item { padding: 3px 12px; }
+  .vineta--portada .ficha__item { border-radius: 10px; padding: 6px 14px; }
   .vineta--portada .ficha__item b { display: inline; margin-right: 4px; }
 
   /* problema */
-  .vineta .problema {
-    width: auto;
-    max-width: 900px;
-    margin: 0 auto;
-    padding: 0;
+  .vineta__panel .problema.contenedor {
+    width: 100%;
+    max-width: 920px;
+    margin: auto auto 0;
+    padding: 0 var(--panel-pad);
     background: transparent;
     border-radius: 0;
     box-shadow: none;
@@ -1371,16 +1459,33 @@ kbd { border: 1px solid var(--borde); background: var(--papel); }
   .vineta--comparacion .tabla th,
   .vineta--comparacion .tabla td { padding: 10px 14px; }
 
-  /* local y para quien: panel oscuro de vidrio */
+  /* local y para quien: vidrio ahumado, mas profundo, con su propia luz */
   .vineta--oscura .vineta__panel {
-    background: rgba(19, 32, 42, .84);
-    border-color: var(--borde-sobre-oscuro-medio);
+    background:
+      radial-gradient(80% 60% at 0% 0%, rgba(61, 90, 104, .24), transparent 70%),
+      linear-gradient(180deg, rgba(24, 39, 51, .90), rgba(17, 29, 38, .94));
+    border-color: rgba(236, 235, 231, .16);
     color: var(--texto-sobre-oscuro);
-    box-shadow: var(--sombra), inset 0 1px 0 rgba(255, 255, 255, .08);
+    box-shadow:
+      inset 0 1px 0 rgba(255, 255, 255, .18),
+      inset 0 0 0 1px rgba(255, 255, 255, .05),
+      0 2px 4px rgba(19, 32, 42, .16),
+      0 22px 40px -22px rgba(19, 32, 42, .50),
+      0 56px 96px -48px rgba(19, 32, 42, .60);
   }
+  .vineta--oscura .vineta__panel::before {
+    background: linear-gradient(135deg, rgba(255, 255, 255, .08) 0%, rgba(255, 255, 255, 0) 32%);
+  }
+  .vineta--oscura :focus-visible { outline-color: var(--azul-niebla); }
   .vineta--oscura .banda { padding: 0; background: transparent; color: var(--texto-sobre-oscuro); }
   .vineta--oscura .banda__titulo { margin-bottom: 14px; }
-  .vineta--oscura .vidrio--oscuro { padding: 18px 20px 20px; }
+  .vineta--oscura .vidrio--oscuro {
+    padding: 18px 20px 20px;
+    background: rgba(255, 255, 255, .055);
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, .08);
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+  }
   .vineta--oscura .banda__nota { margin-top: 10px; padding-top: 10px; }
   .vineta--oscura .seccion { padding-top: 10px; }
   .vineta--oscura .publico__tarjeta { padding: 16px 18px 20px; }
@@ -1392,23 +1497,27 @@ kbd { border: 1px solid var(--borde); background: var(--papel); }
 
   /* equipo y contacto */
   .vineta .equipo-seccion { background: transparent; }
-  .vineta .equipo-seccion .seccion { padding: 0; }
+  .vineta .equipo-seccion .seccion { padding-top: 0; padding-bottom: 0; }
   .vineta .equipo__frase { margin-top: 14px; }
   .vineta .contacto {
     width: auto;
     max-width: none;
-    margin: 22px 44px 0;
+    margin: 22px var(--panel-pad) 0;
     padding: 30px 34px;
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, .12), var(--sombra-panel);
   }
   .vineta .contacto__titulo { font-size: clamp(30px, 3.4vw, 46px); }
   .vineta .contacto__texto { margin-bottom: 20px; }
 
-  /* controles anterior / siguiente */
+  /* controles anterior / siguiente: dos casillas fijas (anterior a la
+     izquierda, siguiente a la derecha) alineadas con el margen del contenido */
   .vineta__controles {
-    display: flex;
-    justify-content: flex-end;
+    display: grid;
+    grid-template-columns: 44px 44px;
     gap: 8px;
-    margin: 8px 44px 0;
+    align-self: flex-end;
+    margin: auto var(--panel-pad) 0;
+    padding-top: 12px;
   }
 
   .vineta__control {
@@ -1418,12 +1527,19 @@ kbd { border: 1px solid var(--borde); background: var(--papel); }
     width: 44px;
     height: 44px;
     border-radius: 50%;
-    border: 1px solid var(--vidrio-borde);
-    background: rgba(255, 255, 255, .55);
+    border: 1px solid rgba(19, 32, 42, .13);
+    background: rgba(255, 255, 255, .64);
     color: var(--tinta);
     text-decoration: none;
-    transition: background 0.15s ease, transform 0.16s cubic-bezier(0.23, 1, 0.32, 1);
+    box-shadow:
+      inset 0 1px 0 rgba(255, 255, 255, .92),
+      0 1px 2px rgba(19, 32, 42, .08),
+      0 6px 14px -8px rgba(34, 59, 71, .30);
+    transition: background-color 0.15s ease, border-color 0.15s ease, transform 0.16s cubic-bezier(0.23, 1, 0.32, 1);
   }
+
+  .vineta:first-child .vineta__control { grid-column: 2; }
+  .vineta:last-child .vineta__control { grid-column: 1; }
 
   .vineta__control:active { transform: scale(0.94); }
 
@@ -1431,6 +1547,7 @@ kbd { border: 1px solid var(--borde); background: var(--papel); }
     background: rgba(255, 255, 255, .08);
     border-color: var(--borde-sobre-oscuro-fuerte);
     color: var(--texto-sobre-oscuro);
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, .14), 0 6px 14px -8px rgba(0, 0, 0, .5);
   }
 
   /* pie compacto */
@@ -1439,15 +1556,30 @@ kbd { border: 1px solid var(--borde); background: var(--papel); }
 }
 
 @media (min-width: 901px) and (hover: hover) and (pointer: fine) {
-  .vineta__control:hover { background: rgba(255, 255, 255, .92); }
-  .vineta--oscura .vineta__control:hover { background: rgba(255, 255, 255, .18); }
+  .nav a:not(.nav__cta):hover { background: rgba(19, 32, 42, .06); }
+  .nav a.nav__cta:hover { background: var(--tinta-suave); }
+  .vineta__control:hover {
+    background: rgba(255, 255, 255, .96);
+    border-color: rgba(61, 90, 104, .45);
+    transform: translateY(-1px);
+  }
+  .vineta--oscura .vineta__control:hover {
+    background: rgba(255, 255, 255, .18);
+    border-color: rgba(236, 235, 231, .62);
+    transform: translateY(-1px);
+  }
+  .vineta__control:active { transform: scale(0.94); }
+  .vineta__panel .ficha__item.vidrio:hover {
+    background: rgba(255, 255, 255, .92);
+    border-color: rgba(61, 90, 104, .45);
+  }
 }
 
 /* Pantallas de escritorio bajas (1366x768 y similares): version compacta. */
 @media (min-width: 901px) and (max-height: 800px) {
-  .vineta { padding: 8px 24px; }
-  .vineta__panel { padding: 12px 0 14px; }
-  .vineta__controles { margin-top: 2px; }
+  .vineta { padding: 8px 0; }
+  .vineta__panel { padding: 12px 0 12px; }
+  .vineta__controles { grid-template-columns: 36px 36px; }
   .vineta__control { width: 36px; height: 36px; }
   .vineta .seccion__titulo { font-size: 30px; margin-bottom: 6px; }
   .vineta .seccion__bajada { margin-bottom: 10px; font-size: 15px; }
@@ -1468,7 +1600,7 @@ kbd { border: 1px solid var(--borde); background: var(--papel); }
   .vineta--cumplimiento .limite { margin-top: 14px; padding: 14px 20px 16px; }
   .vineta--la-llave .llave__fila { padding: 4px 14px; }
   .vineta--la-llave .llave__bajada { margin-bottom: 6px; }
-  .vineta--la-llave .limite__lista li { padding: 6px 0; }
+  .vineta--la-llave .limite__lista li { padding-top: 5px; padding-bottom: 5px; }
   .vineta--oscura .vidrio--oscuro { padding: 14px 16px; }
   .vineta--oscura .publico__tarjeta { padding: 12px 16px 14px; }
   .vineta--comparacion .tabla th,
@@ -1478,4 +1610,163 @@ kbd { border: 1px solid var(--borde); background: var(--papel); }
 
 @media (min-width: 901px) and (prefers-reduced-motion: reduce) {
   .carril { scroll-behavior: auto; }
+}
+
+/* ---------- escritorio: movimiento ligado al deslizamiento ----------
+   Cada vineta publica su linea de tiempo de vista en el eje horizontal del
+   carril (--vineta). Rangos en "cover": la vecina en reposo queda entre 0 % y
+   ~11 % (o entre ~89 % y 100 %); la vineta centrada queda en 50 %. Los hijos
+   entran escalonados en 4 niveles sin anidar animaciones. Sin soporte o con
+   reduced-motion no se declara nada: estado final visible. */
+@media (min-width: 901px) and (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) {
+    .vineta { view-timeline: --vineta inline; }
+
+    .vineta__panel,
+    .vineta__panel::before,
+    .vineta__controles,
+    .vineta--portada .hero,
+    .vineta--portada .comparativa,
+    .vineta--portada .ficha,
+    .vineta .problema__texto,
+    .vineta .problema__nota,
+    .vineta:not(.vineta--oscura) > .vineta__panel > .seccion > .seccion__titulo,
+    .vineta:not(.vineta--oscura) > .vineta__panel > .seccion > .seccion__bajada,
+    .vineta .cumplimiento,
+    .vineta .pasos,
+    .vineta .captura,
+    .vineta .llave,
+    .vineta .limite,
+    .vineta .dos-columnas,
+    .vineta .tabla,
+    .vineta--comparacion .tabla__nota,
+    .vineta--oscura .banda__titulo,
+    .vineta--oscura .banda__grid,
+    .vineta--oscura .banda__nota,
+    .vineta--oscura .seccion,
+    .vineta .equipo-seccion .seccion__titulo,
+    .vineta .equipo,
+    .vineta .equipo__frase,
+    .vineta .contacto {
+      animation-timing-function: linear;
+      animation-fill-mode: both, forwards;
+      animation-timeline: --vineta;
+    }
+
+    .vineta__panel {
+      animation-name: panel-entra, panel-sale;
+      animation-range: cover 12% cover 44%, cover 56% cover 88%;
+    }
+
+    .vineta__panel::before {
+      animation-name: brillo-entra, brillo-sale;
+      animation-range: cover 22% cover 50%, cover 50% cover 80%;
+    }
+
+    /* controles: se atenuan en las vecinas sin moverse de sitio */
+    .vineta__controles {
+      animation-name: controles-entra, controles-sale;
+      animation-range: cover 26% cover 46%, cover 54% cover 74%;
+    }
+
+    /* nivel 1: titulo y apertura */
+    .vineta--portada .hero,
+    .vineta .problema__texto,
+    .vineta:not(.vineta--oscura) > .vineta__panel > .seccion > .seccion__titulo,
+    .vineta--oscura .banda__titulo,
+    .vineta .equipo-seccion .seccion__titulo {
+      animation-name: contenido-entra, contenido-sale;
+      animation-range: cover 13% cover 41%, cover 58% cover 86%;
+    }
+
+    /* nivel 2: bajada y bloque principal */
+    .vineta--portada .comparativa,
+    .vineta .problema__nota,
+    .vineta:not(.vineta--oscura) > .vineta__panel > .seccion > .seccion__bajada,
+    .vineta .llave,
+    .vineta--oscura .banda__grid,
+    .vineta .equipo {
+      animation-name: contenido-entra, contenido-sale;
+      animation-range: cover 16% cover 44%, cover 58% cover 86%;
+    }
+
+    /* nivel 3: tarjetas, tabla y cierre intermedio */
+    .vineta--portada .ficha,
+    .vineta .cumplimiento,
+    .vineta .pasos,
+    .vineta .dos-columnas,
+    .vineta .tabla,
+    .vineta--oscura .banda__nota,
+    .vineta .equipo__frase {
+      animation-name: contenido-entra, contenido-sale;
+      animation-range: cover 19% cover 46%, cover 58% cover 86%;
+    }
+
+    /* nivel 4: captura, limites, notas y bloque de contacto */
+    .vineta .captura,
+    .vineta .limite,
+    .vineta--comparacion .tabla__nota,
+    .vineta--oscura .seccion,
+    .vineta .contacto {
+      animation-name: contenido-entra, contenido-sale;
+      animation-range: cover 22% cover 48%, cover 58% cover 86%;
+    }
+  }
+
+  @keyframes panel-entra {
+    from { opacity: .64; transform: scale(.955); animation-timing-function: cubic-bezier(0.23, 1, 0.32, 1); }
+    to { opacity: 1; transform: none; }
+  }
+  @keyframes panel-sale {
+    from { opacity: 1; transform: none; animation-timing-function: cubic-bezier(0.32, 0, 0.67, 0); }
+    to { opacity: .64; transform: scale(.965); }
+  }
+  @keyframes brillo-entra {
+    from { opacity: .25; animation-timing-function: cubic-bezier(0.23, 1, 0.32, 1); }
+    to { opacity: 1; }
+  }
+  @keyframes brillo-sale {
+    from { opacity: 1; }
+    to { opacity: .25; }
+  }
+  @keyframes controles-entra {
+    from { opacity: .16; animation-timing-function: cubic-bezier(0.23, 1, 0.32, 1); }
+    to { opacity: 1; }
+  }
+  @keyframes controles-sale {
+    from { opacity: 1; }
+    to { opacity: .16; }
+  }
+  @keyframes contenido-entra {
+    from { opacity: .22; transform: translateY(14px); animation-timing-function: cubic-bezier(0.23, 1, 0.32, 1); }
+    to { opacity: 1; transform: none; }
+  }
+  @keyframes contenido-sale {
+    from { opacity: 1; animation-timing-function: cubic-bezier(0.32, 0, 0.67, 0); }
+    to { opacity: .22; }
+  }
+
+  /* progreso del carril: linea de 2 px bajo la cabecera, ligada al scroll */
+  @supports (timeline-scope: none) and (animation-timeline: scroll()) {
+    body { timeline-scope: --carril; }
+    .carril { scroll-timeline: --carril inline; }
+    .cabecera::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: -1px;
+      height: 2px;
+      background: var(--azul);
+      transform-origin: left center;
+      pointer-events: none;
+      animation: progreso linear both;
+      animation-timeline: --carril;
+    }
+  }
+
+  @keyframes progreso {
+    from { transform: scaleX(.1111); }
+    to { transform: scaleX(1); }
+  }
 }
