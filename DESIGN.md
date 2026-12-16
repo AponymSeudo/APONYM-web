@@ -11,8 +11,8 @@ sitio estático; los créditos y las licencias están al final.
   angulares, guion largo ni puntos suspensivos tipográficos.
 - Privacidad: sin analytics, cookies, formularios ni terceros. Contacto por
   `mailto:` y WhatsApp.
-- Móvil y tablet (<= 900 px): documento vertical con el orden actual. Escritorio
-  (>= 901 px): carril horizontal de 9 viñetas.
+- Móvil y tablet (<= 900 px): documento vertical. Escritorio (>= 901 px): carril
+  horizontal de viñetas: 9 en el inicio y 10 en las condiciones de uso.
 - No commitear sin indicación explícita de Damián.
 
 ## Carril de escritorio
@@ -62,6 +62,43 @@ sitio estático; los créditos y las licencias están al final.
 - En móvil, las viñetas 4 y 5 (`como-funciona` y `la-llave`) son una sola
   sección partida y conservan el ritmo vertical original (56 px arriba, 56 px
   abajo; regla en `@media (max-width: 900px)`).
+- El armazón del carril (bloqueo de `body`, cabecera y pie compactos, barra de
+  progreso) se limita con `body:has(> main.carril)` a las páginas con carril:
+  `index.html` y `eula.html`. `privacidad.html` y `404.html` conservan su flujo
+  normal y su cabecera/pie de siempre.
+- `@keyframes progreso` usa `var(--barra-inicio, .1111)`; cada página fija su
+  piso (1/N): el inicio queda con el valor por defecto y `eula.html` con `0.1`.
+
+## Condiciones de uso (`eula.html`)
+
+- `eula.html` es **generado** por `herramientas/eula_html.py` desde
+  `ANONIMIZADOR/docs/EULA.md`: no editar a mano; regenerar con
+  `python herramientas\eula_html.py`.
+- La página es un `main.carril` de 10 viñetas (`vineta vineta--legal`): portada
+  (h1, versión, titular, aceptación) y una por cada sección `## ` del EULA
+  (`#v2` a `#v10`, con la nota de aceptación y `Volver al inicio` en la última).
+  Reutiliza `.vineta__panel`, `.vineta__controles` y la animación de nivel 1
+  vía `.vineta--legal .legal-bloque`.
+- El generador junta líneas de continuación antes de convertir: listas `- `
+  en `<ul><li>`, negritas repartidas en varias líneas en un solo `<strong>` y
+  la línea de versión en negrita como `p.legal__sub`; la nota en cursiva lleva
+  `legal__nota`. Sanea la tipografía (convierte los caracteres prohibidos a su
+  equivalente recto) y comprueba al final que no quede ninguno. Los textos
+  auxiliares se declaran como `.legal-bloque p.legal__sub` / `.legal__meta` /
+  `.legal__nota` para ganar en especificidad a `.legal-bloque p`: versión y
+  titular a 14 px con `--muted`, y la nota final con `--muted`.
+- El armazón del carril usa `:has()` (Chrome/Edge 105+, Safari 15.4+,
+  Firefox 121+): sin soporte, el carril conserva su scroll nativo y las páginas
+  no bloquean `body`.
+- El bloque de contenido es `.legal-bloque`: en móvil es un documento vertical
+  de una columna; en escritorio va centrado en el panel (máximo 960 px con
+  `--panel-pad`) y en pantallas de <= 800 px de alto aplica la versión compacta
+  de tipografía. Cabe sin scroll interno en las 10 viñetas a 1440x900, 1536x864,
+  1366x768, 1920x950, 1024x768 y 901x800.
+- La cabecera de la página lleva la marca y una pastilla `Volver al inicio`
+  (oculta en <= 640 px), más el skip link `.saltar` como primer Tab.
+- El marcado visible y legal sale íntegro de `EULA.md`; no se agregan ni
+  reescriben cláusulas.
 
 ## Vidrio
 
@@ -101,10 +138,12 @@ sitio estático; los créditos y las licencias están al final.
       `.16 -> 1 -> .16`, sin desplazamiento).
     - Contenido en 4 niveles escalonados sin anidar animaciones
       (`cover 13%-41%`, `16%-44%`, `19%-46%`, `22%-48%`; salida `cover 58%-86%`;
-      `opacity .22 -> 1`, `translateY(14px) -> none`).
+      `opacity .22 -> 1`, `translateY(14px) -> none`). `.vineta--legal .legal-bloque`
+      (contenido de las condiciones de uso) usa el nivel 1.
   - `@supports (timeline-scope: none) and (animation-timeline: scroll())`:
     línea de progreso de 2 px bajo `.cabecera` ligada a
-    `scroll-timeline: --carril inline` (`scaleX(0.1111 -> 1)`).
+    `scroll-timeline: --carril inline` (`scaleX(var(--barra-inicio, .1111) -> 1)`:
+    en el inicio avanza 1/9 por viñeta y en las condiciones de uso 1/10).
   - Sin soporte o con `prefers-reduced-motion: reduce`: no se declaran
     timelines; el contenido cae al estado final visible (`opacity: 1`,
     `transform: none`).
@@ -118,7 +157,8 @@ sitio estático; los créditos y las licencias están al final.
 
 ## Accesibilidad y QA
 
-- Un solo `h1`; encabezados sin saltos de nivel (hoy: 29 encabezados, 0 saltos).
+- Un solo `h1` por página; encabezados sin saltos de nivel (inicio: 29
+  encabezados; condiciones de uso: 10, con 1 `h1` y 9 `h2`; 0 saltos).
 - `alt` en todas las imágenes; decorativas con `alt=""`.
 - Blancos táctiles >= 44 px en <= 900 px (marca, nav, CTA y pie).
 - Cada imagen con `width` y `height`; `panel.png` (1000x316) en escritorio y
@@ -139,6 +179,9 @@ sitio estático; los créditos y las licencias están al final.
      debe dar `6015` (cinco pasos de `1180 + 23 px` de hueco: es la sexta viñeta, índice 5).
    - `playwright-cli screenshot --filename=slide.png`; `playwright-cli resize 390 844`
      para móvil.
+   - Condiciones de uso: abrir `http://127.0.0.1:8765/eula.html`, `resize 1440 900`,
+     `playwright-cli click "#v3 a[href='#v4']"` y leer `scrollLeft`: debe dar
+     `3609` (tres pasos de 1203); la barra de progreso marca `scaleX(0.4)`.
    - `playwright-cli set-reduced-motion reduce` y
      `playwright-cli --raw eval "getComputedStyle(document.querySelector('main')).scrollBehavior"`
      debe dar `"auto"`.

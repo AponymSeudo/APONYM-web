@@ -1258,27 +1258,31 @@ kbd { border: 1px solid var(--borde); background: var(--papel); }
       0 44px 80px -44px rgba(34, 59, 71, .40);
   }
 
-  html, body { height: 100%; }
+  /* El armazon del carril (body bloqueado, cabecera y pie compactos) solo
+     aplica a paginas con `main.carril` (inicio y condiciones de uso); las
+     demas paginas legales conservan su flujo normal. */
+  html:has(> body > main.carril),
+  body:has(> main.carril) { height: 100%; }
 
-  body {
+  body:has(> main.carril) {
     display: flex;
     flex-direction: column;
     height: 100dvh;
     overflow: hidden;
   }
 
-  .cabecera {
+  body:has(> main.carril) .cabecera {
     flex: none;
     box-shadow: inset 0 -1px 0 rgba(255, 255, 255, .60);
   }
-  .cabecera__fila,
-  .pie__fila {
+  body:has(> main.carril) .cabecera__fila,
+  body:has(> main.carril) .pie__fila {
     max-width: var(--vineta-ancho);
     padding-left: var(--panel-pad);
     padding-right: var(--panel-pad);
   }
-  .cabecera__fila { padding-top: 10px; padding-bottom: 10px; }
-  .marca img { width: 150px; }
+  body:has(> main.carril) .cabecera__fila { padding-top: 10px; padding-bottom: 10px; }
+  body:has(> main.carril) .marca img { width: 150px; }
 
   /* nav: pastillas discretas; la CTA es el unico relleno */
   .nav { gap: 2px; }
@@ -1551,8 +1555,8 @@ kbd { border: 1px solid var(--borde); background: var(--papel); }
   }
 
   /* pie compacto */
-  .pie { flex: none; padding: 10px 0; }
-  .pie img { display: none; }
+  body:has(> main.carril) .pie { flex: none; padding: 10px 0; }
+  body:has(> main.carril) .pie img { display: none; }
 }
 
 @media (min-width: 901px) and (hover: hover) and (pointer: fine) {
@@ -1647,7 +1651,8 @@ kbd { border: 1px solid var(--borde); background: var(--papel); }
     .vineta .equipo-seccion .seccion__titulo,
     .vineta .equipo,
     .vineta .equipo__frase,
-    .vineta .contacto {
+    .vineta .contacto,
+    .vineta--legal .legal-bloque {
       animation-timing-function: linear;
       animation-fill-mode: both, forwards;
       animation-timeline: --vineta;
@@ -1674,7 +1679,8 @@ kbd { border: 1px solid var(--borde); background: var(--papel); }
     .vineta .problema__texto,
     .vineta:not(.vineta--oscura) > .vineta__panel > .seccion > .seccion__titulo,
     .vineta--oscura .banda__titulo,
-    .vineta .equipo-seccion .seccion__titulo {
+    .vineta .equipo-seccion .seccion__titulo,
+    .vineta--legal .legal-bloque {
       animation-name: contenido-entra, contenido-sale;
       animation-range: cover 13% cover 41%, cover 58% cover 86%;
     }
@@ -1748,9 +1754,9 @@ kbd { border: 1px solid var(--borde); background: var(--papel); }
 
   /* progreso del carril: linea de 2 px bajo la cabecera, ligada al scroll */
   @supports (timeline-scope: none) and (animation-timeline: scroll()) {
-    body { timeline-scope: --carril; }
+    body:has(> main.carril) { timeline-scope: --carril; }
     .carril { scroll-timeline: --carril inline; }
-    .cabecera::after {
+    body:has(> main.carril) .cabecera::after {
       content: "";
       position: absolute;
       left: 0;
@@ -1765,8 +1771,10 @@ kbd { border: 1px solid var(--borde); background: var(--papel); }
     }
   }
 
+  /* --barra-inicio lo fija cada pagina con carril: 1/N (1/9 en inicio,
+     1/10 en condiciones de uso). */
   @keyframes progreso {
-    from { transform: scaleX(.1111); }
+    from { transform: scaleX(var(--barra-inicio, .1111)); }
     to { transform: scaleX(1); }
   }
 }
