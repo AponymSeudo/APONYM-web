@@ -88,8 +88,8 @@ Debe responder `200` y `strict-transport-security`. Probar también:
 ## 6. Después de publicar
 
 - **Revisar el copy** con calma (Hugo lo puede mejorar cuando recupere el PC).
-- Si se agrega una sección nueva, mantener la regla: sin scripts, sin fuentes externas,
-  sin cookies.
+- Si se agrega una sección nueva, mantener la regla: sin scripts inline ni otros scripts
+  fuera de `carril.js`, sin fuentes externas, sin cookies.
 - Cuando cambie el EULA del producto: `python herramientas\eula_html.py` y volver a subir.
 - `og.png` está en `assets/` (1200×630) y `og:url`, `og:image` y `twitter:image` apuntan a
   `https://aponym.cl/`. Si el dominio cambia, actualizar esas tres etiquetas.

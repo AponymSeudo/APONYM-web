@@ -1,5 +1,9 @@
 # Changelog
 
+## 2026-12-17
+
+- Rueda del mouse en el carril de escritorio: `carril.js` (script local, sin dependencias) mapea la rueda vertical a las viñetas horizontales, una por gesto, con el snap y el suavizado del carril; respeta reduced-motion, el scroll interno de las viñetas y los gestos horizontales. Se carga en `index.html` y en `eula.html` (generado por `eula_html.py`). El gate admite solo `carril.js` y rechaza scripts inline. El motor de scroll-craft no se incorpora. `DESIGN.md`, `AGENTS.md`, `README.md` y `LEEME.md` al dia.
+
 ## 2026-12-16
 
 - Escritorio (>= 901 px): viñetas de vidrio con peek (`--vineta-ancho: min(85vw, 1180px)`, `scroll-snap-align: center`, vecina visible a los costados), animaciones ligadas al scroll en CSS puro (`view-timeline: --vineta inline` con 4 niveles escalonados + barra de progreso `scroll-timeline: --carril inline` bajo la cabecera, con `@supports` y fallback completo en `prefers-reduced-motion`), acabado de vidrio con especular diagonal, tinte leve por zona, luz interior y panel ahumado en `#local` (sin blur anidado en tarjetas internas; los botones fantasma conservan su blur propio), nav en pastillas + CTA rellena y controles en grilla fija alineados a `--panel-pad`. Movil y tablet (<= 900 px) intactos. Sin JavaScript.

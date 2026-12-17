@@ -17,6 +17,7 @@ HTMLS = ["index.html", "privacidad.html", "eula.html", "404.html"]
 PROHIBIDOS = "\u2013\u2014\u201c\u201d\u2018\u2019\u2026\u00ab\u00bb"
 HTMLS_TIPOGRAFIA = ["index.html", "privacidad.html", "eula.html", "404.html"]
 EXTERNOS_PERMITIDOS = ("https://aponym.cl", "https://wa.me", "mailto:", "tel:")
+SCRIPT_PERMITIDO = "carril.js"
 
 
 class Recolector(HTMLParser):
@@ -25,12 +26,18 @@ class Recolector(HTMLParser):
         self.enlaces = []
         self.recursos = []
         self.ids = set()
-        self.scripts = 0
+        self.scripts = []
+        self.en_script = False
+        self.manejadores = []
 
     def handle_starttag(self, tag, attrs):
         datos = dict(attrs)
         if tag == "script":
-            self.scripts += 1
+            self.scripts.append((datos, ""))
+            self.en_script = True
+        for nombre, valor in attrs:
+            if nombre.lower().startswith("on") or (valor or "").strip().lower().startswith("javascript:"):
+                self.manejadores.append(nombre)
         if datos.get("id"):
             self.ids.add(datos["id"])
         if tag == "a" and datos.get("href"):
@@ -41,6 +48,15 @@ class Recolector(HTMLParser):
             self.recursos.append((tag, datos["src"]))
         if tag == "source" and datos.get("srcset"):
             self.recursos.append((tag, datos["srcset"]))
+
+    def handle_data(self, data):
+        if self.en_script and self.scripts:
+            atributos, cuerpo = self.scripts[-1]
+            self.scripts[-1] = (atributos, cuerpo + data)
+
+    def handle_endtag(self, tag):
+        if tag == "script":
+            self.en_script = False
 
 
 def revisar_html(nombre, errores):
@@ -53,8 +69,14 @@ def revisar_html(nombre, errores):
     parser = Recolector()
     parser.feed(texto)
 
-    if parser.scripts:
-        errores.append(f"{nombre}: contiene <script>")
+    for atributos, cuerpo in parser.scripts:
+        origen = atributos.get("src", "")
+        if cuerpo.strip():
+            errores.append(f"{nombre}: contiene <script> inline")
+        if origen != SCRIPT_PERMITIDO:
+            errores.append(f"{nombre}: script no permitido {origen or '(sin src)'}")
+    for atributo in parser.manejadores:
+        errores.append(f"{nombre}: atributo de script inline {atributo}")
 
     if nombre in HTMLS_TIPOGRAFIA:
         for caracter in PROHIBIDOS:
@@ -102,6 +124,8 @@ def main():
     for nombre in HTMLS:
         revisar_html(nombre, errores)
     revisar_css(errores)
+    if not (RAIZ / SCRIPT_PERMITIDO).exists():
+        errores.append(f"Falta {SCRIPT_PERMITIDO}")
 
     if errores:
         for error in errores:
@@ -109,7 +133,7 @@ def main():
         print(f"\n{len(errores)} problema(s).")
         return 1
 
-    print("[OK] Sitio verificado: sin scripts, sin recursos externos, enlaces y anclas validos.")
+    print(f"[OK] Sitio verificado: unico script local {SCRIPT_PERMITIDO}, sin scripts inline, sin recursos externos, enlaces y anclas validos.")
     print("[OK] Tipografia revisada en los cuatro HTML.")
     return 0
 

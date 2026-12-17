@@ -110,6 +110,8 @@ PLANTILLA = """<!DOCTYPE html>
       <p class="pie__legal">© 2026 APONYM · Hecho en Chile</p>
     </div>
   </footer>
+
+  <script src="carril.js" defer></script>
 </body>
 </html>
 """

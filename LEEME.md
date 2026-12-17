@@ -1,16 +1,18 @@
 ﻿# aponym-web — sitio público de APONYM
 
-Sitio estático de una sola página. Sin framework, sin build, sin JavaScript, sin
-dependencias y sin terceros: solo HTML, una hoja de estilos y los PNG de marca.
+Sitio estático de una sola página. Sin framework, sin build, sin dependencias y sin
+terceros: HTML, una hoja de estilos, un único script local (`carril.js`) y los PNG
+de marca.
 
 ## Cómo verlo
 
 Doble clic en `index.html`. Se abre en el navegador; no necesita servidor.
 
 En escritorio (>= 901 px) la página es un carril horizontal de 9 viñetas de
-vidrio: se navega con el menú, las flechas anterior/siguiente de cada viñeta o
-el teclado (flechas con el carril enfocado). En móvil y tablet (<= 900 px) sigue
-siendo un documento vertical. Detalle en `DESIGN.md`.
+vidrio: se navega con el menú, las flechas anterior/siguiente de cada viñeta, la
+rueda del mouse (`carril.js` avanza o retrocede una viñeta por gesto) o el teclado
+(flechas con el carril enfocado). En móvil y tablet (<= 900 px) sigue siendo un
+documento vertical. Detalle en `DESIGN.md`.
 
 Publicado con GitHub Pages desde `AponymSeudo/APONYM-web` (rama `main`, raíz).
 Preview: `https://aponymseudo.github.io/APONYM-web/`.
@@ -21,8 +23,8 @@ Preview: `https://aponymseudo.github.io/APONYM-web/`.
 python herramientas\verificar_sitio.py
 ```
 
-Comprueba que no haya scripts, recursos externos, enlaces locales rotos ni
-caracteres tipográficos prohibidos en la landing.
+Comprueba que solo exista el script local `carril.js` (sin scripts inline), que no
+haya recursos externos, enlaces locales rotos ni caracteres tipográficos prohibidos.
 
 ## Archivos
 
@@ -30,6 +32,7 @@ caracteres tipográficos prohibidos en la landing.
 |---|---|
 | `index.html` | La landing completa, con la sección de cumplimiento 21.719. |
 | `estilos.css` | Toda la hoja de estilos, con la paleta del programa. |
+| `carril.js` | Script local único: rueda vertical sobre el carril horizontal en escritorio. |
 | `privacidad.html` | Política mínima: sin cookies, sin analítica, sin formularios. |
 | `eula.html` | Condiciones de uso. **Generado**: no editar a mano. |
 | `herramientas/eula_html.py` | Regenera `eula.html` desde `../ANONIMIZADOR/docs/EULA.md`. |

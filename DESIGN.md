@@ -5,7 +5,8 @@ sitio estático; los créditos y las licencias están al final.
 
 ## Reglas que no se negocian
 
-- HTML y CSS sin JavaScript, sin dependencias ni recursos externos. Gate:
+- HTML y CSS con un único script local `carril.js` (rueda del mouse sobre el carril);
+  sin dependencias, sin scripts inline ni recursos externos. Gate:
   `python herramientas\verificar_sitio.py`.
 - Tipografía recta: comillas `"` y `'`, guion `-`; nada de comillas curvas o
   angulares, guion largo ni puntos suspensivos tipográficos.
@@ -38,9 +39,14 @@ sitio estático; los créditos y las licencias están al final.
   `reemplaza`, `comparacion`, `local`, `equipo-contacto`. El nav (pastillas
   discretas + CTA rellena) apunta a `#cumplimiento`, `#como-funciona`,
   `#reemplaza`, `#local` y `#contacto` (este último dentro de la viñeta 9).
-- La rueda vertical del mouse no mueve un carril horizontal en Chrome. La
-  navegación en PC es el nav y las flechas anterior/siguiente; no agregar
-  JavaScript para forzarla.
+- La rueda vertical del mouse mueve el carril en escritorio (>= 901 px): `carril.js`
+  acumula el delta vertical y avanza o retrocede una viñeta por gesto, en el sentido
+  de la rueda, con el mismo `scroll-snap` y `scroll-behavior` del carril. Respeta
+  `prefers-reduced-motion` (salto sin suavizado), no intercepta gestos horizontales,
+  Ctrl/Cmd, Shift, ni el scroll vertical interno de una viñeta cuando aún le queda
+  recorrido; en los extremos no consume el evento. Solo se carga en `index.html` y
+  `eula.html`; `privacidad.html` y `404.html` no lo usan. El motor JS de scroll-craft
+  no se incorpora.
 - Teclado: `main` lleva `tabindex="0"`; con el foco en el carril, las flechas
   mueven una viñeta. El primer tabulador cae en el skip link `.saltar`.
 - `prefers-reduced-motion: reduce`: sin timelines ni desplazamientos, contenido
@@ -55,7 +61,7 @@ sitio estático; los créditos y las licencias están al final.
   `local` (~47 px), `la-llave` (~40 px) y `portada` (~31 px); a 901x800
   `local` (~128 px) y el resto hasta ~20 px.
 - `main` conserva `tabindex="0"` en móvil aunque no haya carril: es una parada
-  extra de tabulación, aceptada para no necesitar JavaScript.
+  extra de tabulación, aceptada para conservar la navegación con flechas.
 - Los botones `.boton` quedan fuera de la regla que aplana el vidrio
   (`.vidrio:not(.contacto):not(.boton)`): así el botón fantasma del hero y el de
   WhatsApp del cierre conservan su fondo, su hover y su contraste.
@@ -178,23 +184,28 @@ sitio estático; los créditos y las licencias están al final.
      `playwright-cli --raw eval "Math.round(document.querySelector('main').scrollLeft)"`
      debe dar `6015` (cinco pasos de `1180 + 23 px` de hueco: es la sexta viñeta, índice 5).
    - `playwright-cli screenshot --filename=slide.png`; `playwright-cli resize 390 844`
-     para móvil.
+     para móvil (la rueda no toca el carril: documento vertical).
+   - Rueda: `playwright-cli mousemove 720 450`, `playwright-cli mousewheel 0 100`,
+     esperar ~0,6 s y leer `scrollLeft`: debe avanzar una viñeta (1203 px a 1440x900).
+     Otro `mousewheel 0 100` tras la pausa avanza a la siguiente; `mousewheel 0 -100`
+     retrocede. En la última viñeta, `mousewheel 0 100` no mueve el carril. En
+     `eula.html` el mismo gesto avanza una de sus 10 viñetas.
    - Condiciones de uso: abrir `http://127.0.0.1:8765/eula.html`, `resize 1440 900`,
      `playwright-cli click "#v3 a[href='#v4']"` y leer `scrollLeft`: debe dar
      `3609` (tres pasos de 1203); la barra de progreso marca `scaleX(0.4)`.
    - `playwright-cli set-reduced-motion reduce` y
      `playwright-cli --raw eval "getComputedStyle(document.querySelector('main')).scrollBehavior"`
-     debe dar `"auto"`.
+     debe dar `"auto"`; la rueda salta sin suavizado.
    - `playwright-cli snapshot` para el orden de tabulación;
      `playwright-cli close` al terminar.
    - Playwright CLI bloquea `file:`; usar el servidor HTTP local.
 
 ## Qué no hacer
 
-- Agregar JavaScript, fuentes externas, frameworks, iconos por CDN o imágenes de
-  stock.
-- Scroll-driven con motor JS (scroll-craft), scroll horizontal forzado por rueda
-  o shaders.
+- Agregar dependencias, fuentes externas, frameworks, iconos por CDN, imágenes de
+  stock, scripts inline o cualquier script local distinto de `carril.js`.
+- Scroll-driven con motor JS (scroll-craft), shaders o librerías de animación; la
+  rueda solo se mapea con `carril.js` y el movimiento sigue en CSS.
 - Anidar vidrio con vidrio o repetir el mismo panel sin contraste entre secciones.
 - Tocar el orden o los estilos de móvil desde reglas de escritorio.
 
@@ -206,4 +217,5 @@ sitio estático; los créditos y las licencias están al final.
   encabezados, contraste, peso).
 - `nateherkai/scroll-craft` (`references/taste.md`, `devices.md`), MIT:
   profundidad del vidrio, medición del overflow y reduced-motion en carriles.
+  Solo se usan sus referencias de diseño; el motor de scroll-craft no se incorpora.
 - `microsoft/playwright-cli`, Apache-2.0: verificación en navegador.
