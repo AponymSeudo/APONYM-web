@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Verifica el sitio APONYM: enlaces, recursos externos, scripts y tipografia.
+"""Verifica el sitio APONYM: enlaces, recursos externos, scripts, fuentes y tipografia.
 
 Uso:
     python herramientas/verificar_sitio.py
@@ -17,7 +17,11 @@ HTMLS = ["index.html", "privacidad.html", "eula.html", "404.html"]
 PROHIBIDOS = "\u2013\u2014\u201c\u201d\u2018\u2019\u2026\u00ab\u00bb"
 HTMLS_TIPOGRAFIA = ["index.html", "privacidad.html", "eula.html", "404.html"]
 EXTERNOS_PERMITIDOS = ("https://aponym.cl", "https://wa.me", "mailto:", "tel:")
-SCRIPT_PERMITIDO = "carril.js"
+SCRIPTS_PERMITIDOS = {
+    "vendor/gsap.min.js",
+    "vendor/ScrollTrigger.min.js",
+    "app.js",
+}
 
 
 class Recolector(HTMLParser):
@@ -73,8 +77,10 @@ def revisar_html(nombre, errores):
         origen = atributos.get("src", "")
         if cuerpo.strip():
             errores.append(f"{nombre}: contiene <script> inline")
-        if origen != SCRIPT_PERMITIDO:
+        if origen not in SCRIPTS_PERMITIDOS:
             errores.append(f"{nombre}: script no permitido {origen or '(sin src)'}")
+        elif not (RAIZ / origen).exists():
+            errores.append(f"{nombre}: script local inexistente {origen}")
     for atributo in parser.manejadores:
         errores.append(f"{nombre}: atributo de script inline {atributo}")
 
@@ -115,8 +121,15 @@ def revisar_css(errores):
     texto = ruta.read_text(encoding="utf-8")
     if "@import" in texto:
         errores.append("estilos.css: contiene @import")
-    if re.search(r"url\(\s*['\"]?https?://", texto):
+    if re.search(r"url\(\s*['\"]?(?:https?:)?//", texto):
         errores.append("estilos.css: contiene un recurso externo")
+    for coincidencia in re.finditer(r"url\(\s*['\"]?([^'\")]+)['\"]?\s*\)", texto):
+        valor = coincidencia.group(1).strip()
+        if valor.startswith(("data:", "#", "http://", "https://", "//")):
+            continue
+        destino = (ruta.parent / valor).resolve()
+        if not destino.exists():
+            errores.append(f"estilos.css: recurso local inexistente {valor}")
 
 
 def main():
@@ -124,8 +137,9 @@ def main():
     for nombre in HTMLS:
         revisar_html(nombre, errores)
     revisar_css(errores)
-    if not (RAIZ / SCRIPT_PERMITIDO).exists():
-        errores.append(f"Falta {SCRIPT_PERMITIDO}")
+    for script in sorted(SCRIPTS_PERMITIDOS):
+        if not (RAIZ / script).exists():
+            errores.append(f"Falta script permitido {script}")
 
     if errores:
         for error in errores:
@@ -133,7 +147,8 @@ def main():
         print(f"\n{len(errores)} problema(s).")
         return 1
 
-    print(f"[OK] Sitio verificado: unico script local {SCRIPT_PERMITIDO}, sin scripts inline, sin recursos externos, enlaces y anclas validos.")
+    scripts_txt = ", ".join(sorted(SCRIPTS_PERMITIDOS))
+    print(f"[OK] Sitio verificado: solo scripts locales ({scripts_txt}), sin scripts inline, sin recursos externos, fuentes/enlaces/anclas validos.")
     print("[OK] Tipografia revisada en los cuatro HTML.")
     return 0
 

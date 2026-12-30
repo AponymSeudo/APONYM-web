@@ -1,6 +1,6 @@
 # aponym-web
 
-Sitio estatico de aponym.cl. HTML y CSS sin build, con un unico script local (`carril.js`) y sin recursos externos.
+Sitio estatico de aponym.cl. Galeria horizontal full-bleed en escritorio (`>= 901 px`) con GSAP + ScrollTrigger locales (`vendor/` + `app.js`), paleta oficial "Azul de archivo" y fuentes auto-hospedadas (`assets/fonts/`). Cero recursos externos.
 
 - Publicacion: `LEEME-publicacion.md`
 - Uso local y mantenimiento: `LEEME.md`

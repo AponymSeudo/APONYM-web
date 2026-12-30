@@ -3,14 +3,15 @@
 Sitio estatico de aponym.cl. Repo publico, sin build.
 
 - **Modo directo.**
-- **Stack:** HTML y CSS, con un unico script local (`carril.js`) para la rueda del mouse sobre el carril; sin dependencias y sin recursos externos.
-- **Paginas:** `index.html`, `privacidad.html`, `eula.html`, `404.html`; estilos en `estilos.css`; imagenes en `assets/`.
-- **Escritorio (>= 901 px):** `main.carril` es un carril horizontal de vinetas (`scroll-snap-type: x mandatory`): 9 en `index.html` y 10 en `eula.html` (portada + 9 secciones, generado por `herramientas/eula_html.py`), cada una con `div.vineta__panel` de vidrio y flechas anterior/siguiente por anclas. En escritorio, la rueda vertical del mouse avanza o retrocede una vineta por gesto (`carril.js`, cargado por `index.html` y `eula.html`). En movil y tablet (<= 900 px) las paginas siguen siendo documentos verticales; no cambiar su orden ni sus estilos base desde reglas de escritorio. El armazon del carril (body, cabecera, pie) se acota con `body:has(> main.carril)`.
-- **Diseno:** reglas, creditos y runbook de verificacion en `DESIGN.md`.
-- **Gate:** `python herramientas/verificar_sitio.py` (enlaces, anclas, terceros, scripts y tipografia).
+- **Stack:** HTML y CSS con 9 vinetas cristalizadas horizontales en escritorio (`>= 901 px`, peek lateral, rueda vertical/trackpad, carga por bloques GSAP con `[data-bloque]` y fondo atmosferico con 10 instancias difuminadas del minilogo oficial `assets/minilogo.png`). Paleta oficial "Azul de archivo", fuentes auto-hospedadas en `assets/fonts/` (`Newsreader`, `Inter`, `JetBrains Mono`) y GSAP local (`vendor/` + `app.js`). GIFs de pasos con poster PNG en `assets/pasos/` (visor `#visor-paso`). Flujo vertical en movil/tablet (`<= 900 px`). Cero CDN, cero recursos externos.
+- **Minilogo oficial:** `assets/minilogo.png` (`640x532`, fusion A+Y transparente en tinta `#13202A`, usado tambien en el sello APY) y difuminados `minilogo-blur-sm.png` / `minilogo-blur-md.png`; se regeneran con `python herramientas\preparar_logo.py ["ruta JPEG"]` desde el JPEG 2048x2048 de Gemini (por defecto `C:\Users\dpint\Downloads\Gemini_Generated_Image.jpeg`).
+- **Pasos:** `python herramientas\generar_gifs.py` (solo Pillow + stdlib) regenera los 3 GIF y posters PNG de `assets/pasos/` (`720x450`, paleta fija unica).
+- **Paginas:** `index.html`, `privacidad.html`, `eula.html`, `404.html`; estilos en `estilos.css`; imagenes y fuentes en `assets/`; scripts en `vendor/` y `app.js`.
+- **Diseno:** reglas y tokens en `DESIGN.md`.
+- **Gate:** `python herramientas/verificar_sitio.py`.
 - **Workflow:** `check.ps1` de `AGENC-IA\herramientas\workflow-dev`.
 - **Tipografia:** comillas rectas y guion `-`; nada de comillas curvas, angulares, guion largo ni puntos suspensivos tipograficos.
-- **Privacidad:** sin analytics, cookies, formularios ni datos personales; el contacto va por `mailto:` y WhatsApp.
+- **Privacidad:** sin analytics, cookies, formularios, CDNs ni datos personales; contacto por `mailto:` y WhatsApp.
 - **EULA:** si cambia el del producto, regenerar con `python herramientas/eula_html.py`.
 - **Deploy:** GitHub Pages desde `main`; el dominio se sirve con `CNAME`.
 - **Commits:** solo con indicacion explicita de Damian.

@@ -7,51 +7,15 @@
   <meta name="description" content="Condiciones de uso de APONYM.">
   <link rel="icon" href="assets/icono.png" sizes="256x256">
   <link rel="stylesheet" href="estilos.css">
-  <style>
-    body { --barra-inicio: 0.1; }
-    .legal-bloque { max-width: 760px; margin: 0 auto; padding: 40px 24px 0; }
-    .vineta--legal:first-child .legal-bloque { padding-top: 56px; }
-    .vineta--legal:last-child .legal-bloque { padding-bottom: 88px; }
-    .legal-bloque h1 { font-family: var(--serif); font-weight: 400; font-size: clamp(30px, 7vw, 42px); line-height: 1.08; letter-spacing: -0.01em; margin: 0 0 10px; }
-    .legal-bloque h2 { font-family: var(--serif); font-weight: 400; font-size: clamp(22px, 5vw, 28px); line-height: 1.16; margin: 0 0 12px; }
-    .legal-bloque p, .legal-bloque li { color: var(--tinta-suave); }
-    .legal-bloque p { margin: 0 0 14px; }
-    .legal-bloque p:last-child { margin-bottom: 0; }
-    .legal-bloque ul { margin: 0 0 14px; padding-left: 20px; }
-    .legal-bloque ul:last-child { margin-bottom: 0; }
-    .legal-bloque li { margin: 0 0 10px; }
-    .legal-bloque li:last-child { margin-bottom: 0; }
-    .legal-bloque p.legal__sub { color: var(--muted); font-size: 14px; margin-bottom: 18px; }
-    .legal-bloque p.legal__meta { font-size: 14px; color: var(--muted); }
-    .legal-bloque p.legal__nota { color: var(--muted); }
-    .volver { display: inline-flex; align-items: center; min-height: 44px; margin-top: 22px; font-size: 14px; color: var(--muted); }
-    @media (min-width: 901px) {
-      .vineta--legal .vineta__panel .legal-bloque { max-width: 960px; margin-left: auto; margin-right: auto; padding: 0 var(--panel-pad); }
-      .legal-bloque h1 { font-size: clamp(34px, 3.4vw, 48px); margin-bottom: 14px; }
-      .legal-bloque h2 { font-size: clamp(24px, 2.3vw, 30px); margin-bottom: 16px; }
-      .legal-bloque p { font-size: 17px; line-height: 1.65; margin-bottom: 16px; }
-      .legal-bloque ul { padding-left: 22px; margin-bottom: 16px; }
-      .legal-bloque li { font-size: 17px; line-height: 1.6; margin-bottom: 12px; }
-      .legal-bloque p.legal__sub { margin-bottom: 22px; }
-      .volver { margin-top: 24px; }
-    }
-    @media (min-width: 901px) and (max-height: 800px) {
-      .legal-bloque h1 { font-size: 32px; margin-bottom: 10px; }
-      .legal-bloque h2 { font-size: 24px; margin-bottom: 12px; }
-      .legal-bloque p { font-size: 15.5px; line-height: 1.55; margin-bottom: 12px; }
-      .legal-bloque li { font-size: 15.5px; line-height: 1.5; margin-bottom: 8px; }
-      .legal-bloque p.legal__sub { margin-bottom: 12px; }
-    }
-  </style>
 </head>
 <body>
 
-  <a class="saltar" href="#v1">Saltar al contenido</a>
+  <a class="saltar" href="#eula">Saltar al contenido</a>
 
   <header class="cabecera">
-    <div class="contenedor cabecera__fila">
+    <div class="cabecera__fila">
       <a class="marca" href="index.html" aria-label="APONYM, volver al inicio">
-        <img src="assets/logo-header.png" alt="APONYM" width="170" height="47">
+        <img class="marca__oscuro" src="assets/logo-header.png" alt="APONYM" width="170" height="47">
       </a>
       <nav class="nav" aria-label="Sitio">
         <a href="index.html">Volver al inicio</a>
@@ -59,190 +23,85 @@
     </div>
   </header>
 
-  <main id="eula" class="carril" tabindex="0" aria-label="Condiciones de uso de APONYM">
-    <section class="vineta vineta--legal" id="v1" aria-label="Portada">
-      <div class="vineta__panel">
-        <div class="legal-bloque">
-          <h1>CONDICIONES DE USO DE APONYM</h1>
-          <p class="legal__sub"><strong>Versión 0.6.0-rc10 · diciembre de 2026</strong></p>
-          <p class="legal__meta">Titular: Damián Pinto Villaseca · contacto: dpintovillaseca@gmail.com · +56950669232</p>
-          <p>Al instalar o usar APONYM usted acepta estas condiciones. Si no está de acuerdo, no instale ni use el programa y elimínelo de su equipo.</p>
-        </div>
+  <main id="eula" class="legal-pagina contenedor" aria-label="Condiciones de uso de APONYM">
+    <header class="legal-encabezado">
+      <h1>CONDICIONES DE USO DE APONYM</h1>
+      <p class="legal__sub"><strong>Versión 0.6.0-rc16 · diciembre de 2026</strong></p>
+      <p class="legal__meta">Titular: Damián Pinto Villaseca · contacto: dpintovillaseca@gmail.com · +56950669232</p>
+      <p>Al instalar o usar APONYM usted acepta estas condiciones. Si no está de acuerdo, no instale ni use el programa y elimínelo de su equipo.</p>
+    </header>
 
-        <div class="vineta__controles">
-          <a class="vineta__control" href="#v2" aria-label="Viñeta siguiente: 1. Qué es APONYM">
-            <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
-          </a>
-        </div>
-      </div>
-    </section>
+    <div class="legal-layout">
+      <aside class="legal-indice" aria-label="Índice de secciones">
+        <p class="legal-indice__titulo">Contenido</p>
+        <ol>
+          <li><a href="#v2">1. Qué es APONYM</a></li>
+          <li><a href="#v3">2. Licencia de uso</a></li>
+          <li><a href="#v4">3. Qué garantiza y qué no</a></li>
+          <li><a href="#v5">4. Responsabilidad del usuario</a></li>
+          <li><a href="#v6">5. Límite de responsabilidad</a></li>
+          <li><a href="#v7">6. Datos y privacidad</a></li>
+          <li><a href="#v8">7. Vigencia, actualizaciones y soporte</a></li>
+          <li><a href="#v9">8. Terminación</a></li>
+          <li><a href="#v10">9. Ley aplicable</a></li>
+        </ol>
+      </aside>
 
-    <section class="vineta vineta--legal" id="v2" aria-label="1. Qué es APONYM">
-      <div class="vineta__panel">
-        <div class="legal-bloque">
+      <div class="legal-cuerpo">
+        <section class="legal-seccion" id="v2">
           <h2>1. Qué es APONYM</h2>
           <p>APONYM es un programa <strong>local</strong> que reemplaza datos identificatorios de documentos jurídicos (RUT, nombres, domicilios, correos, teléfonos, oficios e instituciones) por marcadores, y guarda en el mismo equipo un mapa y una llave local con las equivalencias. El programa <strong>no se conecta a internet</strong>, no crea cuentas y no envía información a ningún servidor.</p>
           <p>La restauración <strong>no forma parte del programa</strong>: APONYM seudonimiza, registra el mapa y entrega la llave; el reemplazo de los marcadores por los datos originales lo realiza el usuario, fuera de APONYM, con esa llave y ese mapa.</p>
-        </div>
+        </section>
 
-        <div class="vineta__controles">
-          <a class="vineta__control" href="#v1" aria-label="Viñeta anterior: Portada">
-            <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
-          </a>
-          <a class="vineta__control" href="#v3" aria-label="Viñeta siguiente: 2. Licencia de uso">
-            <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
-          </a>
-        </div>
-      </div>
-    </section>
-
-    <section class="vineta vineta--legal" id="v3" aria-label="2. Licencia de uso">
-      <div class="vineta__panel">
-        <div class="legal-bloque">
+        <section class="legal-seccion" id="v3">
           <h2>2. Licencia de uso</h2>
           <p>Se concede una licencia de uso <strong>personal, limitada, no exclusiva e intransferible</strong>, por el plazo indicado en el código de activación. La licencia se activa en un equipo y queda asociada a él. El código es personal: no puede compartirse, publicarse ni revenderse. El programa y su código fuente son de propiedad de su titular; esta licencia no transfiere propiedad intelectual alguna.</p>
-        </div>
+        </section>
 
-        <div class="vineta__controles">
-          <a class="vineta__control" href="#v2" aria-label="Viñeta anterior: 1. Qué es APONYM">
-            <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
-          </a>
-          <a class="vineta__control" href="#v4" aria-label="Viñeta siguiente: 3. Qué garantiza y qué no">
-            <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
-          </a>
-        </div>
-      </div>
-    </section>
-
-    <section class="vineta vineta--legal" id="v4" aria-label="3. Qué garantiza y qué no">
-      <div class="vineta__panel">
-        <div class="legal-bloque">
+        <section class="legal-seccion" id="v4">
           <h2>3. Qué garantiza y qué no</h2>
           <ul>
             <li>APONYM aplica <strong>seudonimización</strong> en el sentido del artículo 2 letra l) de la Ley N° 21.719: los datos se reemplazan y el vínculo con la persona queda en un mapa separado, en poder de quien usa el programa.</li>
             <li><strong>No garantiza anonimización irreversible</strong> ni constituye por sí solo cumplimiento normativo. La calificación jurídica del tratamiento y las decisiones sobre los datos son responsabilidad de quien usa el programa.</li>
             <li>El programa detecta lo que su motor reconoce y lo que el usuario declare. <strong>Puede no detectar</strong> nombres poco frecuentes, datos sensibles (salud, violencia intrafamiliar, niños, niñas y adolescentes) u otras categorías. <strong>El control humano es obligatorio</strong>: revisar el documento resultante antes de compartirlo es parte del uso correcto.</li>
           </ul>
-        </div>
+        </section>
 
-        <div class="vineta__controles">
-          <a class="vineta__control" href="#v3" aria-label="Viñeta anterior: 2. Licencia de uso">
-            <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
-          </a>
-          <a class="vineta__control" href="#v5" aria-label="Viñeta siguiente: 4. Responsabilidad del usuario">
-            <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
-          </a>
-        </div>
-      </div>
-    </section>
-
-    <section class="vineta vineta--legal" id="v5" aria-label="4. Responsabilidad del usuario">
-      <div class="vineta__panel">
-        <div class="legal-bloque">
+        <section class="legal-seccion" id="v5">
           <h2>4. Responsabilidad del usuario</h2>
           <p>Usted es responsable de: (i) custodiar la llave y el mapa de correspondencias y el equipo donde se guardan; (ii) revisar cada documento antes de enviarlo a un tercero o a un servicio de inteligencia artificial; (iii) usar el programa conforme al secreto profesional y a la normativa de protección de datos aplicable; (iv) no usar APONYM para ocultar información con fines ilícitos; (v) realizar fuera del programa, bajo su exclusivo control y revisión, cualquier reemplazo manual de marcadores por datos originales en textos provenientes de terceros o de sistemas de inteligencia artificial, verificando la exactitud e integridad del documento final antes de su uso o presentación.</p>
-        </div>
+        </section>
 
-        <div class="vineta__controles">
-          <a class="vineta__control" href="#v4" aria-label="Viñeta anterior: 3. Qué garantiza y qué no">
-            <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
-          </a>
-          <a class="vineta__control" href="#v6" aria-label="Viñeta siguiente: 5. Límite de responsabilidad">
-            <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
-          </a>
-        </div>
-      </div>
-    </section>
-
-    <section class="vineta vineta--legal" id="v6" aria-label="5. Límite de responsabilidad">
-      <div class="vineta__panel">
-        <div class="legal-bloque">
+        <section class="legal-seccion" id="v6">
           <h2>5. Límite de responsabilidad</h2>
           <p>El programa se entrega "tal como está". En la medida permitida por la ley, el titular no responde por daños indirectos, lucro cesante ni por consecuencias derivadas de un uso distinto del descrito en estas condiciones o del manual de uso. Nada en este documento limita los derechos que la ley reconoce al consumidor cuando corresponda.</p>
-        </div>
+        </section>
 
-        <div class="vineta__controles">
-          <a class="vineta__control" href="#v5" aria-label="Viñeta anterior: 4. Responsabilidad del usuario">
-            <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
-          </a>
-          <a class="vineta__control" href="#v7" aria-label="Viñeta siguiente: 6. Datos y privacidad">
-            <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
-          </a>
-        </div>
-      </div>
-    </section>
-
-    <section class="vineta vineta--legal" id="v7" aria-label="6. Datos y privacidad">
-      <div class="vineta__panel">
-        <div class="legal-bloque">
+        <section class="legal-seccion" id="v7">
           <h2>6. Datos y privacidad</h2>
           <p>APONYM no recopila datos, no mide uso y no transmite información. Los documentos, los mapas y los registros de auditoría permanecen en el equipo del usuario. El titular no tiene acceso a ellos en ninguna circunstancia.</p>
-        </div>
+        </section>
 
-        <div class="vineta__controles">
-          <a class="vineta__control" href="#v6" aria-label="Viñeta anterior: 5. Límite de responsabilidad">
-            <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
-          </a>
-          <a class="vineta__control" href="#v8" aria-label="Viñeta siguiente: 7. Vigencia, actualizaciones y soporte">
-            <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
-          </a>
-        </div>
-      </div>
-    </section>
-
-    <section class="vineta vineta--legal" id="v8" aria-label="7. Vigencia, actualizaciones y soporte">
-      <div class="vineta__panel">
-        <div class="legal-bloque">
+        <section class="legal-seccion" id="v8">
           <h2>7. Vigencia, actualizaciones y soporte</h2>
           <p>La licencia rige hasta la fecha indicada en el código de activación. Vencida esa fecha, el programa deja de procesar documentos nuevos, pero los documentos ya generados, las llaves y los mapas locales permanecen intactos en el equipo del usuario. Las actualizaciones y el soporte se entregan en las condiciones informadas al momento de la compra o de la entrega académica.</p>
           <p>Al desinstalar APONYM, el desinstalador puede crear una copia de respaldo local en el equipo del usuario con los documentos seudonimizados, llaves, mapas y archivo de licencia existentes, sin eliminar ni mover los archivos originales. Este respaldo es una medida auxiliar local; su custodia, conservación y eventual restauración manual quedan bajo control del usuario.</p>
-        </div>
+        </section>
 
-        <div class="vineta__controles">
-          <a class="vineta__control" href="#v7" aria-label="Viñeta anterior: 6. Datos y privacidad">
-            <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
-          </a>
-          <a class="vineta__control" href="#v9" aria-label="Viñeta siguiente: 8. Terminación">
-            <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
-          </a>
-        </div>
-      </div>
-    </section>
-
-    <section class="vineta vineta--legal" id="v9" aria-label="8. Terminación">
-      <div class="vineta__panel">
-        <div class="legal-bloque">
+        <section class="legal-seccion" id="v9">
           <h2>8. Terminación</h2>
           <p>El uso indebido, la redistribución del programa o el incumplimiento de estas condiciones facultan al titular para dejar sin efecto la licencia.</p>
-        </div>
+        </section>
 
-        <div class="vineta__controles">
-          <a class="vineta__control" href="#v8" aria-label="Viñeta anterior: 7. Vigencia, actualizaciones y soporte">
-            <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
-          </a>
-          <a class="vineta__control" href="#v10" aria-label="Viñeta siguiente: 9. Ley aplicable">
-            <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
-          </a>
-        </div>
-      </div>
-    </section>
-
-    <section class="vineta vineta--legal" id="v10" aria-label="9. Ley aplicable">
-      <div class="vineta__panel">
-        <div class="legal-bloque">
+        <section class="legal-seccion" id="v10">
           <h2>9. Ley aplicable</h2>
           <p>Estas condiciones se rigen por la ley chilena. Cualquier controversia se someterá a los tribunales competentes conforme a las reglas generales de competencia.</p>
           <p class="legal__nota"><em>Al presionar "Acepto" usted declara haber leído y aceptado estas condiciones.</em></p>
-          <a class="volver" href="index.html">← Volver al inicio</a>
-        </div>
-
-        <div class="vineta__controles">
-          <a class="vineta__control" href="#v9" aria-label="Viñeta anterior: 8. Terminación">
-            <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
-          </a>
-        </div>
+        </section>
+        <a class="volver" href="index.html">← Volver al inicio</a>
       </div>
-    </section>
+    </div>
   </main>
 
   <footer class="pie">
@@ -257,6 +116,8 @@
     </div>
   </footer>
 
-  <script src="carril.js" defer></script>
+  <script src="vendor/gsap.min.js" defer></script>
+  <script src="vendor/ScrollTrigger.min.js" defer></script>
+  <script src="app.js" defer></script>
 </body>
 </html>
