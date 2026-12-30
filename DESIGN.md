@@ -75,16 +75,20 @@ instancias del **minilogo oficial de APONYM** (`assets/minilogo.png`).
   nota y cierre con `Escape` o clic en el fondo; cambia con flechas, bloquea la
   rueda de fondo mientras está abierto, devuelve el foco al disparador y marca
   `aria-expanded` en todos los disparadores del paso abierto.
-- **`prefers-reduced-motion: reduce`:** por defecto sin división de titulares,
-  sin animaciones ni auto-ciclo, GIFs reemplazados por posters PNG, navegación
-  instantánea y todo el contenido visible. En "Cómo funciona" se muestra el
-  aviso `[data-aviso-motion]` ("Animaciones desactivadas por tu sistema") con el
-  botón `[data-ver-animaciones]` ("Ver animaciones igual"): al pulsarlo se
-  agrega `html.anim--forzadas` (desactiva el bloqueo CSS de movimiento), se
-  quitan los `<source>` PNG de los `<picture>` para que carguen los GIF, se
-  dividen los titulares, arranca el auto-ciclo de portada y se relanza la
-  cascada en la viñeta actual. También se puede pedir con `?anim=1`. La
-  elección dura la sesión de la pestaña (sessionStorage
-  `aponym-ver-animaciones`, solo local; no es cookie).
+- **Animaciones por defecto y botón en la cabecera:** las animaciones quedan
+  activadas por defecto, también si el SO pide `prefers-reduced-motion: reduce`
+  (el bloque CSS de movimiento reducido se acota con `html:not(.anim--on)`; sin
+  JS el `<picture>` sigue sirviendo los posters PNG). Junto al logotipo está
+  `button.anima-toggle[data-toggle-animaciones]` ("Animaciones sí/no",
+  `aria-label="Animaciones"` y `aria-pressed`), que enciende o apaga: agrega o
+  quita `html.anim--on`, cambia los `<img>` de `.paso__demo`/`.escena-paso`
+  entre GIF y poster PNG (`aplicarGifs()`), divide titulares, arranca o detiene
+  el auto-ciclo de portada y relanza la cascada (`animarContenidoVineta`) en la
+  viñeta actual; al apagar llama a `mostrarTodo()`. La preferencia vive en
+  `localStorage` (`aponym-animaciones`, "1"/"0", solo local, sin cookies).
+  `quieto()` devuelve true cuando están apagadas. Responsive: etiqueta corta
+  ("Anim. sí") bajo 1300 px, sin enlaces de nav bajo 1140 px y solo punto bajo
+  370 px; la regla que oculta enlaces del nav en móvil se acota a
+  `body.es-galeria`, así las páginas legales conservan "Volver al inicio".
 - **Móvil y tablet (`<= 900 px`):** las viñetas cristalizadas se apilan en
   vertical sobre el fondo difuminado con tabla apilada en `<= 700 px`.

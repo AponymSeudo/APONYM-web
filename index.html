@@ -42,9 +42,17 @@
 
   <header class="cabecera">
     <div class="cabecera__fila">
-      <a class="marca" href="#portada" aria-label="APONYM, ir al inicio">
-        <img class="marca__oscuro" src="assets/logo-header.png" alt="APONYM" width="170" height="47">
-      </a>
+      <div class="cabecera__inicio">
+        <a class="marca" href="#portada" aria-label="APONYM, ir al inicio">
+          <img class="marca__oscuro" src="assets/logo-header.png" alt="APONYM" width="170" height="47">
+        </a>
+        <button type="button" class="anima-toggle" data-toggle-animaciones aria-pressed="true" aria-label="Animaciones">
+          <span class="anima-toggle__punto" aria-hidden="true"></span>
+          <span class="anima-toggle__largo">Animaciones</span>
+          <span class="anima-toggle__corto" aria-hidden="true">Anim.</span>
+          <span class="anima-toggle__estado" data-anim-estado>sí</span>
+        </button>
+      </div>
       <nav class="nav" aria-label="Secciones">
         <a href="#cumplimiento">Cumplimiento</a>
         <a href="#como-funciona">Cómo funciona</a>
@@ -208,11 +216,6 @@
               <h2 id="como-funciona-titulo" class="sala__titulo" data-letras="palabras" data-bloque>Cómo funciona</h2>
               <p class="sala__bajada" data-bloque>Dos carpetas y una llave. Nada más que aprender.</p>
             </div>
-
-            <p class="aviso-motion" data-aviso-motion hidden>
-              <span>Animaciones desactivadas por tu sistema.</span>
-              <button type="button" class="aviso-motion__btn" data-ver-animaciones>Ver animaciones igual</button>
-            </p>
 
             <ol class="pasos">
               <li class="paso" data-bloque>

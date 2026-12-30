@@ -4,43 +4,67 @@
 (function () {
   "use strict";
 
-  var reducido = window.matchMedia("(prefers-reduced-motion: reduce)");
   var esEscritorio = window.matchMedia("(min-width: 901px)");
   var tieneGsap = typeof window.gsap !== "undefined";
 
-  /* Si el sistema pide menos movimiento, el sitio queda quieto por defecto.
-     Quien quiera ver las animaciones puede pedirlo con ?anim=1 o con el boton
-     "Ver animaciones igual"; la eleccion dura la sesion de la pestana. */
-  var CLAVE_ANIM = "aponym-ver-animaciones";
-  var forzarAnimacion = false;
-  var parametros = null;
-  try { parametros = new URLSearchParams(window.location.search); } catch (e) { parametros = null; }
+  /* Animaciones: activadas por defecto. El boton de la cabecera (junto al
+     logotipo) las enciende o apaga y la eleccion queda en localStorage,
+     solo local (sin cookies ni envios). */
+  var CLAVE_ANIM = "aponym-animaciones";
+  var animacionesActivas = true;
   try {
-    var guardadoAnim = window.sessionStorage ? window.sessionStorage.getItem(CLAVE_ANIM) : null;
-    forzarAnimacion = (parametros && parametros.get("anim") === "1") || (reducido.matches && guardadoAnim === "1");
-    if (forzarAnimacion) {
-      document.documentElement.classList.add("anim--forzadas");
-      if (window.sessionStorage && parametros && parametros.get("anim") === "1") {
-        window.sessionStorage.setItem(CLAVE_ANIM, "1");
-      }
+    var guardadoAnim = window.localStorage ? window.localStorage.getItem(CLAVE_ANIM) : null;
+    if (guardadoAnim === "0") animacionesActivas = false;
+  } catch (e) { animacionesActivas = true; }
+
+  function quieto() { return !animacionesActivas; }
+
+  function guardarPreferenciaAnim() {
+    try {
+      if (window.localStorage) window.localStorage.setItem(CLAVE_ANIM, animacionesActivas ? "1" : "0");
+    } catch (e) {}
+  }
+
+  if (animacionesActivas) document.documentElement.classList.add("anim--on");
+
+  /* GIFs de los pasos: con animaciones activas van los .gif; en modo quieto
+     quedan los posters .png. Se retira el <source> de reduced-motion y el
+     <img> manda (src gif o poster). Sin JS, el <picture> sigue igual. */
+  var gifsPasos = [];
+  (function () {
+    var figuras = document.querySelectorAll(".paso__demo picture, .escena-paso picture");
+    for (var i = 0; i < figuras.length; i++) {
+      var img = figuras[i].querySelector("img");
+      var fuente = figuras[i].querySelector('source[media*="prefers-reduced-motion"]');
+      if (!img) continue;
+      gifsPasos.push({
+        img: img,
+        gif: img.getAttribute("src"),
+        poster: fuente ? fuente.getAttribute("srcset") : img.getAttribute("src")
+      });
+      if (fuente && fuente.parentNode) fuente.parentNode.removeChild(fuente);
     }
-  } catch (e) { forzarAnimacion = false; }
+  })();
 
-  function quieto() { return reducido.matches && !forzarAnimacion; }
-
-  function activarGifsAnimados() {
-    if (!forzarAnimacion) return;
-    var fuentes = document.querySelectorAll(".paso__demo picture source, .escena-paso picture source");
-    for (var i = 0; i < fuentes.length; i++) {
-      fuentes[i].parentNode.removeChild(fuentes[i]);
+  function aplicarGifs() {
+    for (var i = 0; i < gifsPasos.length; i++) {
+      var g = gifsPasos[i];
+      var destino = animacionesActivas ? g.gif : g.poster;
+      if (g.img.getAttribute("src") !== destino) g.img.setAttribute("src", destino);
     }
   }
-  activarGifsAnimados();
+  aplicarGifs();
 
   var arrancarCicloRedaccion = null;
-  var avisoMovimiento = document.querySelector("[data-aviso-motion]");
-  var botonAnimaciones = document.querySelector("[data-ver-animaciones]");
-  if (avisoMovimiento) avisoMovimiento.hidden = !quieto();
+  var pararCicloRedaccion = null;
+  var botonAnimaciones = document.querySelector("[data-toggle-animaciones]");
+  var estadoAnim = document.querySelector("[data-anim-estado]");
+
+  function pintarBotonAnimaciones() {
+    if (botonAnimaciones) botonAnimaciones.setAttribute("aria-pressed", animacionesActivas ? "true" : "false");
+    if (estadoAnim) estadoAnim.textContent = animacionesActivas ? "sí" : "no";
+  }
+  pintarBotonAnimaciones();
 
   /* ---------- redaccion cinetica en vivo (portada) ---------- */
   var figura = document.querySelector(".redaccion");
@@ -108,6 +132,7 @@
         temporizador = null;
       }
     }
+    pararCicloRedaccion = detenerCiclo;
 
     if (botonAlt) {
       botonAlt.addEventListener("click", function () {
@@ -736,21 +761,24 @@
       });
     }
 
-    /* ---------- permiso explicito para animaciones con movimiento reducido ---------- */
+    /* ---------- boton de animaciones de la cabecera ---------- */
     if (botonAnimaciones) {
+      pintarBotonAnimaciones();
       botonAnimaciones.addEventListener("click", function () {
-        if (forzarAnimacion) return;
-        forzarAnimacion = true;
-        document.documentElement.classList.add("anim--forzadas");
-        try {
-          if (window.sessionStorage) window.sessionStorage.setItem(CLAVE_ANIM, "1");
-        } catch (e) {}
-        activarGifsAnimados();
-        if (avisoMovimiento) avisoMovimiento.hidden = true;
-        prepararTipografia();
-        if (arrancarCicloRedaccion) arrancarCicloRedaccion();
-        if (tieneGsap && esEscritorio.matches) {
-          animarContenidoVineta(vinetas[indiceActual], indiceActual, 0);
+        animacionesActivas = !animacionesActivas;
+        guardarPreferenciaAnim();
+        document.documentElement.classList.toggle("anim--on", animacionesActivas);
+        pintarBotonAnimaciones();
+        aplicarGifs();
+        if (animacionesActivas) {
+          prepararTipografia();
+          if (arrancarCicloRedaccion) arrancarCicloRedaccion();
+          if (tieneGsap && esEscritorio.matches) {
+            animarContenidoVineta(vinetas[indiceActual], indiceActual, 0);
+          }
+        } else {
+          if (pararCicloRedaccion) pararCicloRedaccion();
+          mostrarTodo();
         }
       });
     }

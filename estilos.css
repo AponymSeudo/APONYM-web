@@ -336,6 +336,62 @@ body:not(.es-galeria) .cabecera__fila {
 
 .marca img { width: 146px; }
 
+.cabecera__inicio {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  min-width: 0;
+}
+
+/* Boton de animaciones junto al logotipo: enciende o apaga las animaciones */
+.anima-toggle {
+  appearance: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  flex-shrink: 0;
+  padding: 5px 10px;
+  border: 1px solid var(--borde-fuerte);
+  border-radius: 2px;
+  background: rgba(255, 255, 255, 0.45);
+  color: var(--gris);
+  font-family: var(--sans);
+  font-size: 12.5px;
+  font-weight: 500;
+  line-height: 1.2;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: border-color 0.16s ease, color 0.16s ease, background-color 0.16s ease;
+}
+
+.anima-toggle__punto {
+  width: 8px;
+  height: 8px;
+  flex-shrink: 0;
+  border-radius: 50%;
+  border: 1.5px solid var(--plata-oscura);
+  background: transparent;
+  transition: background-color 0.16s ease, border-color 0.16s ease;
+}
+
+.anima-toggle__corto { display: none; }
+.anima-toggle__estado { font-weight: 600; }
+
+.anima-toggle[aria-pressed="true"] {
+  color: var(--tinta);
+  border-color: var(--azul);
+}
+
+.anima-toggle[aria-pressed="true"] .anima-toggle__punto {
+  background: var(--azul);
+  border-color: var(--azul);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .anima-toggle:hover { border-color: var(--tinta); color: var(--tinta); }
+  .anima-toggle:hover .anima-toggle__punto { border-color: var(--tinta); }
+}
+
 .nav {
   display: flex;
   align-items: center;
@@ -388,6 +444,17 @@ body:not(.es-galeria) .cabecera__fila {
 }
 
 .nav__cta:active { transform: scale(0.97); }
+
+/* Tabletas y pantallas angostas: el nav deja solo el CTA y el toggle usa
+   etiqueta corta; bajo 1140 px no caben los cuatro enlaces junto al toggle. */
+@media (max-width: 1300px) {
+  .anima-toggle__largo { display: none; }
+  .anima-toggle__corto { display: inline; }
+}
+
+@media (max-width: 1139px) {
+  body.es-galeria .nav a:not(.nav__cta) { display: none; }
+}
 
 /* ---------- botones ---------- */
 
@@ -841,42 +908,6 @@ body:not(.es-galeria) .cabecera__fila {
 }
 
 /* ---------- vineta 4: como funciona ---------- */
-
-.aviso-motion {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 6px 12px;
-  margin: 0 0 18px;
-  padding: 8px 12px;
-  background: rgba(255, 255, 255, 0.62);
-  border: 1px solid var(--borde);
-  border-left: 2px solid var(--azul);
-  font-size: 13px;
-  color: var(--tinta-suave);
-}
-
-.aviso-motion[hidden] { display: none; }
-
-.aviso-motion__btn {
-  appearance: none;
-  background: none;
-  border: 0;
-  border-bottom: 1px solid var(--azul);
-  padding: 2px 0;
-  font-family: var(--sans);
-  font-size: 13px;
-  font-weight: 500;
-  color: var(--azul);
-  cursor: pointer;
-}
-
-@media (hover: hover) and (pointer: fine) {
-  .aviso-motion__btn:hover {
-    color: var(--tinta);
-    border-bottom-color: var(--tinta);
-  }
-}
 
 .pasos {
   list-style: none;
@@ -1679,8 +1710,6 @@ body:not(.es-galeria) .pie__fila { max-width: var(--ancho-legal); }
   .sala__titulo { font-size: clamp(26px, 2.6vw, 36px); margin-bottom: 8px; }
   .sala__bajada { font-size: 14.5px; }
   .sala__cabecera-linea { padding-bottom: 12px; margin-bottom: 16px; }
-  .aviso-motion { margin: 0 0 12px; padding: 6px 10px; font-size: 12.5px; }
-  .aviso-motion__btn { font-size: 12.5px; }
   .cumplimiento__fila { padding: 14px 0; }
   .paso p { font-size: 13px; line-height: 1.46; }
   .paso__demo { margin: 2px 0 10px; }
@@ -1710,11 +1739,11 @@ body:not(.es-galeria) .pie__fila { max-width: var(--ancho-legal); }
     border-bottom: 1px solid var(--borde);
   }
 
-  .cabecera__fila { padding: 12px 20px; }
+  .cabecera__fila { padding: 12px 20px; max-width: none; }
   .marca img { width: 132px; }
   .marca, .nav a, .pie__nav a { min-height: 44px; display: inline-flex; align-items: center; }
   .paso__disparador { min-height: 44px; }
-  .aviso-motion__btn { min-height: 44px; display: inline-flex; align-items: center; }
+  .anima-toggle { min-height: 44px; }
   .visor-paso__tab, .visor-paso__cerrar { min-width: 40px; min-height: 40px; }
   .paso__demo-btn { width: min(100%, 300px); }
 
@@ -1810,9 +1839,10 @@ body:not(.es-galeria) .pie__fila { max-width: var(--ancho-legal); }
 }
 
 @media (max-width: 640px) {
-  .nav a:not(.nav__cta) { display: none; }
-  .cabecera__fila { padding: 10px 14px; gap: 10px; }
+  .cabecera__fila { padding: 10px 14px; gap: 8px; }
   .marca img { width: 118px; }
+  .cabecera__inicio { gap: 8px; }
+  .anima-toggle { padding: 5px 8px; font-size: 12px; gap: 5px; }
   .nav__cta { padding: 8px 13px !important; font-size: 13px; }
   .hero__acciones .boton, .contacto__acciones .boton { width: 100%; min-height: 46px; }
   .redaccion__alternar { min-height: 44px; display: inline-flex; align-items: center; }
@@ -1822,14 +1852,22 @@ body:not(.es-galeria) .pie__fila { max-width: var(--ancho-legal); }
   .entidad__marc { white-space: normal; overflow-wrap: anywhere; }
 }
 
+@media (max-width: 370px) {
+  .cabecera__fila { gap: 6px; }
+  .nav__cta { padding: 8px 10px !important; }
+  .anima-toggle { padding: 8px; }
+  .anima-toggle__corto,
+  .anima-toggle__estado { display: none; }
+}
+
 @media (prefers-reduced-motion: reduce) {
-  html:not(.anim--forzadas) *,
-  html:not(.anim--forzadas) *::before,
-  html:not(.anim--forzadas) *::after {
+  html:not(.anim--on) *,
+  html:not(.anim--on) *::before,
+  html:not(.anim--on) *::after {
     animation-duration: 0.01ms !important;
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
     scroll-behavior: auto !important;
   }
-  html:not(.anim--forzadas) .esqueleto-pulso { display: none !important; }
+  html:not(.anim--on) .esqueleto-pulso { display: none !important; }
 }
