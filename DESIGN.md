@@ -26,15 +26,15 @@ instancias del **minilogo oficial de APONYM** (`assets/minilogo.png`).
   Pillow + stdlib). Fuente Gemini `2048x2048`; alfa por luminancia con piso de
   ruido JPEG; arte a `624x516` con padding de `8 px`; salida `minilogo.png` y
   los dos difuminados.
-- Icono y lockup: `assets/icono.png` (`256`, placa oscura con el monograma en
-  blanco; también es el `link rel="icon"`), `assets/isotipo.png` (`96`,
-  transparente), `assets/logo-header.png` (`230x64`, tinta) y
-  `assets/logo-claro.png` (`187x52`, blanco) usan el monograma `A+Y` como
-  inicial del lockup "Aponym", con los mismos tamaños que antes (se generan con
-  `herramientas\preparar-marca.py` del repo del producto). `assets/og.png`
-  (`1200x630`) se regenera con `python herramientas\generar_og.py` (Pillow;
-  fuentes locales e `icono.png`: placa oscura con el monograma, copy vigente y
-  minilogos difuminados tenues).
+- Iconos: `assets/icono.png` (`256`, placa oscura con el monograma en blanco;
+  también es el `link rel="icon"`) y `assets/isotipo.png` (`96`, transparente)
+  usan el monograma `A+Y` (se generan con `herramientas\preparar-marca.py` del
+  repo del producto). El wordmark "Aponym" (`assets/logo-header.png`, `230x64`,
+  tinta; `assets/logo-claro.png`, `187x52`, blanco) se mantiene **sin** el
+  monograma, con su diseño original. `assets/og.png` (`1200x630`) se regenera
+  con `python herramientas\generar_og.py` (Pillow; fuentes locales e
+  `icono.png`: placa oscura con el monograma, copy vigente y minilogos
+  difuminados tenues).
 - Recursos de pasos: `assets/pasos/paso-1-deja`, `paso-2-seudonimiza` y
   `paso-3-restaura` en `.gif` + `.png` (`720x450`; dibujo a 2x reducido con
   LANCZOS, paleta fija única MEDIANCUT sin dither, holds fusionados, bucle de
